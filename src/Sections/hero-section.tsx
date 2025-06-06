@@ -4,9 +4,10 @@ import type React from "react"
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { ArrowRight, BarChart3, Bot, Headphones } from "lucide-react"
 import { useInView } from "@/hooks/use-in-view"
+import Image from "next/image"
+
 
 export default function HeroSection() {
   const [email, setEmail] = useState("")
@@ -20,19 +21,19 @@ export default function HeroSection() {
   }
 
   return (
-    <section ref={ref} className="relative py-20 md:py-32 overflow-hidden flex justify-center">
-      {/* Background gradient */}
+    <section ref={ref} className="relative py-20 md:py-28 overflow-hidden flex justify-center">
+
       <div className="absolute inset-0 bg-gradient-to-br from-sky-50/50 to-violet-50/50 -z-10" />
 
       <div className="container px-4 md:px-6">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
           <div className="flex flex-col gap-6">
             <div
-              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-gradient-to-r from-sky-100 to-violet-100 text-sky-900 hover:from-sky-200 hover:to-violet-200 w-fit transition-all duration-1000 ${
+              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-gradient-to-r from-sky-100 to-violet-100 text-sky-900 w-fit transition-all duration-1000 ${
                 inView ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-10"
               }`}
             >
-              <span>Transforming Financial Operations with AI</span>
+              <span>Transforming Business with AI</span>
             </div>
             <h1
               className={`text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter transition-all duration-1000 delay-100 ${
@@ -53,28 +54,15 @@ export default function HeroSection() {
               that streamline your business operations and enhance customer experiences.
             </p>
 
-            <form
-              onSubmit={handleSubmit}
-              className={`flex flex-col sm:flex-row gap-3 max-w-md transition-all duration-1000 delay-300 ${
-                inView ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-10"
-              }`}
+
+            <Button
+              type="submit"
+              className="bg-gradient-to-r from-sky-500 to-violet-500 w-40 py-5 text-white group"
             >
-              <Input
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="flex-1"
-              />
-              <Button
-                type="submit"
-                className="bg-gradient-to-r from-sky-500 to-violet-500 hover:from-sky-600 hover:to-violet-600 text-white group"
-              >
-                <span className="transition-transform duration-300 group-hover:translate-x-1">Request Demo</span>
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Button>
-            </form>
+              <span className="transition-transform duration-300 group-hover:translate-x-1">Request Demo</span>
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-2 " />
+            </Button>
+
 
             <div
               className={`flex items-center gap-4 text-sm text-gray-500 mt-4 transition-all duration-1000 delay-400 ${
@@ -123,17 +111,23 @@ export default function HeroSection() {
               inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
             }`}
           >
-            <div className="relative rounded-xl overflow-hidden border shadow-xl">
-              <img
+            <div className="relative rounded-xl overflow-hidden ">
+              {/* <img
                 src="/placeholder.svg?height=600&width=800"
                 alt="AI.DECE platform dashboard"
                 className="w-full aspect-[4/3] object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-              <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                <h3 className="text-xl font-semibold">AI.DECE Financial Dashboard</h3>
+              /> */}
+              <Image
+                src="/hero.png"
+                alt="AI.DECE platform dashboard"
+                width={800}
+                height={600}
+                className="w-full aspect-[4/3] object-cover" />
+              <div className="absolute bottom-0 left-0 right-0 p-6 text-white bg-gradient-to-t from-gray-800/90">
+                <h3 className="text-xl font-semibold">AI.DECE</h3>
                 <p className="text-sm opacity-90">Intelligent insights for your business finances</p>
               </div>
+              {/* <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div> */}
             </div>
 
             {/* Floating feature cards */}
