@@ -1,0 +1,236 @@
+"use client"
+
+import type React from "react"
+
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { Mail, MapPin, Phone, Clock } from "lucide-react"
+import { useInView } from "@/hooks/use-in-view"
+
+export default function ContactSection() {
+  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    company: "",
+    phone: "",
+    message: "",
+  })
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    console.log("Form submitted:", formData)
+    setFormData({
+      name: "",
+      email: "",
+      company: "",
+      phone: "",
+      message: "",
+    })
+    alert("Thanks for your message! We'll be in touch soon.")
+  }
+
+  const contactInfo = [
+    {
+      icon: <MapPin className="h-6 w-6" />,
+      title: "Visit Us",
+      details: ["123 AI Boulevard, Tech District", "San Francisco, CA 94105"],
+    },
+    {
+      icon: <Phone className="h-6 w-6" />,
+      title: "Call Us",
+      details: ["+1 (555) 123-4567", "+1 (555) 987-6543"],
+    },
+    {
+      icon: <Mail className="h-6 w-6" />,
+      title: "Email Us",
+      details: ["info@aidece.com", "support@aidece.com"],
+    },
+    {
+      icon: <Clock className="h-6 w-6" />,
+      title: "Business Hours",
+      details: ["Mon - Fri: 9:00 AM - 6:00 PM", "Sat - Sun: 10:00 AM - 4:00 PM"],
+    },
+  ]
+
+  return (
+    <section ref={ref} id="contact" className="py-20 bg-white flex justify-center">
+      <div className="container px-4 md:px-6 " >
+        <div
+          className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-1000 ${
+            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+          }`}
+        >
+          <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-4">
+            Get in{" "}
+            <span className="bg-gradient-to-r from-sky-500 to-violet-500 bg-clip-text text-transparent animate-gradient">
+              Touch
+            </span>
+          </h2>
+          <p className="text-gray-600 md:text-xl">
+            Ready to transform your financial operations? Let's discuss how AI.DECE can help your business grow.
+          </p>
+        </div>
+
+        <div className="grid gap-12 lg:grid-cols-2">
+          {/* Contact Information */}
+          <div
+            className={`space-y-8 transition-all duration-1000 delay-200 ${
+              inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
+            }`}
+          >
+            <div>
+              <h3 className="text-2xl font-bold mb-6">Let's Start a Conversation</h3>
+              <p className="text-gray-600 mb-8">
+                Our team of experts is ready to help you discover how AI can revolutionize your financial processes.
+                Reach out to us through any of the channels below.
+              </p>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2">
+              {contactInfo.map((info, index) => (
+                <div
+                  key={index}
+                  className={`bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300 ${
+                    inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+                  }`}
+                  style={{ transitionDelay: `${index * 100 + 300}ms`, transitionDuration: "700ms" }}
+                >
+                  <div className="bg-gradient-to-r from-sky-500 to-violet-500 text-white rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                    {info.icon}
+                  </div>
+                  <h4 className="font-semibold mb-2">{info.title}</h4>
+                  {info.details.map((detail, i) => (
+                    <p key={i} className="text-gray-600 text-sm">
+                      {detail}
+                    </p>
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            <div
+              className={`bg-gradient-to-r from-sky-500 to-violet-500 text-white rounded-xl p-6 transition-all duration-1000 delay-700 ${
+                inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+              }`}
+            >
+              <h4 className="font-semibold mb-2">Need Immediate Assistance?</h4>
+              <p className="text-sky-100 mb-4">
+                Our support team is available 24/7 to help with any urgent questions or technical issues.
+              </p>
+              <Button
+                variant="secondary"
+                className="bg-white text-sky-600 hover:bg-gray-100 hover:scale-105 transition-transform duration-300"
+              >
+                Contact Support
+              </Button>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <div
+            className={`bg-white rounded-xl p-8 shadow-lg border border-gray-100 transition-all duration-1000 delay-400 ${
+              inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
+            }`}
+          >
+            <h3 className="text-2xl font-bold mb-6">Send Us a Message</h3>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="name" className="block text-sm font-medium mb-2">
+                    Full Name *
+                  </label>
+                  <Input
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    placeholder="John Doe"
+                    className="transition-all duration-300 focus:border-sky-500 focus:ring-sky-500"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="email" className="block text-sm font-medium mb-2">
+                    Email Address *
+                  </label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    placeholder="john@company.com"
+                    className="transition-all duration-300 focus:border-sky-500 focus:ring-sky-500"
+                  />
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="company" className="block text-sm font-medium mb-2">
+                    Company Name *
+                  </label>
+                  <Input
+                    id="company"
+                    name="company"
+                    value={formData.company}
+                    onChange={handleChange}
+                    required
+                    placeholder="Your Company"
+                    className="transition-all duration-300 focus:border-sky-500 focus:ring-sky-500"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="phone" className="block text-sm font-medium mb-2">
+                    Phone Number
+                  </label>
+                  <Input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="+1 (555) 123-4567"
+                    className="transition-all duration-300 focus:border-sky-500 focus:ring-sky-500"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-sm font-medium mb-2">
+                  Message *
+                </label>
+                <Textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  placeholder="Tell us about your needs and how we can help..."
+                  rows={5}
+                  className="transition-all duration-300 focus:border-sky-500 focus:ring-sky-500"
+                />
+              </div>
+
+              <Button
+                type="submit"
+                className="w-full bg-gradient-to-r from-sky-500 to-violet-500 hover:from-sky-600 hover:to-violet-600 text-white py-3 hover:scale-[1.02] transition-transform duration-300"
+              >
+                Send Message
+              </Button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
