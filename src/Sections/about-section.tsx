@@ -2,6 +2,7 @@
 
 import { Users, Target, Award, Globe } from "lucide-react"
 import { useInView } from "@/hooks/use-in-view"
+import Image from "next/image"
 
 export default function AboutSection() {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
@@ -24,9 +25,12 @@ export default function AboutSection() {
     }`}
   >
     <div className="relative rounded-xl overflow-hidden border border-gray-800 shadow-xl">
-      <img
-        src="/placeholder.svg?height=500&width=600"
+
+      <Image 
+        src="/aboutd.jpg"
         alt="AI.DECE team working"
+        width={600}
+        height={500}
         className="w-full aspect-[6/5] object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-sky-900/20 to-transparent"></div>

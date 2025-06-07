@@ -13,12 +13,6 @@ export default function HeroSection() {
   const [email, setEmail] = useState("")
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log("Demo requested with email:", email)
-    setEmail("")
-    alert("Thanks for your interest! We'll be in touch soon.")
-  }
 
   return (
     <section ref={ref} className="relative py-20 md:py-28 overflow-hidden flex justify-center">
