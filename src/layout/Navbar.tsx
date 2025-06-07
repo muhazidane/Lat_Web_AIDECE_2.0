@@ -80,15 +80,15 @@ export default function Navbar() {
         scrolled ? "bg-white backdrop-blur-md shadow-md" : "bg-white"
       }`}
     >
-      <div className="container flex h-20 items-center justify-between px-4 md:px-6 mx-auto">
-        <div className="flex items-center gap-2">
-          <Link href="/" className="flex items-center">
+      <div className="container flex h-20 items-center justify-between px-4 md:px-6 mx-auto ">
+        <div className="flex items-center gap-2 w-fit">
+          <Link href="/" className="flex items-center w-fit">
             <Image
               src="/Logo.png"
               alt="AI.DECE Logo"
               width={750}
               height={750}
-              className="h-[10%] w-[70%] object-contain"
+              className="h-[10%] w-[70%] object-contain bg-red-500"
             />
           </Link>
         </div>
