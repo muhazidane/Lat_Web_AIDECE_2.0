@@ -1,6 +1,6 @@
 "use client"
 
-import { Shield, Zap, Users, Cog, Award, Clock } from "lucide-react"
+import { Shield, Zap, Users, Cog, Award, Clock, Computer, Wrench, Handshake, Server, LineChart, Cpu, Users2 } from "lucide-react"
 import { useInView } from "@/hooks/use-in-view"
 
 export default function DifferenceSection() {
@@ -8,38 +8,43 @@ export default function DifferenceSection() {
 
   const differences = [
     {
-      icon: <Shield className="h-8 w-8" />,
-      title: "Enterprise-Grade Security",
+      icon: <Cpu className="h-8 w-8" />,
+      title: "Cutting-Edge Technology",
       description:
-        "Bank-level encryption and compliance with financial regulations ensure your data is always protected.",
+        "We leverage the latest advancements in AI, data analytics, and software development to keep your business at the forefront of the industry.",
     },
     {
-      icon: <Zap className="h-8 w-8" />,
-      title: "Lightning-Fast Implementation",
+      icon: <Users2 className="h-8 w-8" />,
+      title: "Expert Team",
       description:
-        "Get up and running in days, not months, with our streamlined onboarding process and expert support.",
+        "Our seasoned professionals bring deep experience in AI and data, enabling us to tackle complex challenges and deliver real results.",
     },
     {
-      icon: <Users className="h-8 w-8" />,
-      title: "Dedicated Support Team",
-      description: "24/7 expert support from our team of AI specialists and financial technology experts.",
+      icon: <Wrench className="h-8 w-8" />,
+      title: "Custom Solutions",
+      description:
+        "Every business is unique, and so are our solutions—tailored to fit your needs through personalized strategies and intelligent automation.",
     },
     {
-      icon: <Cog className="h-8 w-8" />,
-      title: "Fully Customizable",
-      description: "Tailor our solutions to your specific business needs with extensive customization options.",
+      icon: <Handshake className="h-8 w-8" />,
+      title: "Comprehensive Support",
+      description:
+        "From initial consultation to post-deployment, we provide continuous support and optimization to grow with your business.",
     },
     {
-      icon: <Award className="h-8 w-8" />,
-      title: "Proven Track Record",
-      description: "Trusted by 500+ companies worldwide with a 99.9% uptime and industry-leading performance.",
+      icon: <Server className="h-8 w-8" />,
+      title: "On-Premise Deployment",
+      description:
+        "Our solutions are installed directly on your infrastructure—ensuring enterprise-grade data privacy and compliance without exposing sensitive info externally.",
     },
     {
-      icon: <Clock className="h-8 w-8" />,
-      title: "Continuous Innovation",
-      description: "Regular updates and new features ensure you always have access to the latest AI advancements.",
+      icon: <LineChart className="h-8 w-8" />,
+      title: "Smart, Real-Time AI",
+      description:
+        "Dynamic and accurate real-time data analysis, document processing, and chatbot/voicebot automation—all built with customizable, self-learning AI.",
     },
-  ]
+  ];
+  
 
   return (
     <section ref={ref} id="difference" className="py-20 bg-black text-white flex justify-center">
@@ -97,9 +102,6 @@ export default function DifferenceSection() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button className="bg-gradient-to-r from-sky-500 to-violet-500 hover:from-sky-600 hover:to-violet-600 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105">
                 Schedule a Demo
-              </button>
-              <button className="border border-gray-600 hover:border-sky-500 text-gray-300 hover:text-sky-400 px-8 py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105">
-                View Case Studies
               </button>
             </div>
           </div>
