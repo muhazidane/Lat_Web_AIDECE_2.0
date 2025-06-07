@@ -239,7 +239,7 @@ export default function ProductsSection() {
                       {product.description}
                     </p>
                     <ul className="space-y-3 mb-8">
-                      {product.features.slice(0, 3).map((feature, i) => (
+                      {product.features.map((feature, i) => (
                         <li
                           key={i}
                           className={`flex items-center text-sm text-gray-600 transition-all duration-300 hover:text-gray-800 ${
@@ -256,26 +256,6 @@ export default function ProductsSection() {
                         </li>
                       ))}
                     </ul>
-                    <Button
-                      className={`bg-gradient-to-r ${product.color} text-white transition-all duration-300 group/btn ${
-                        animatedProducts.has(index)
-                          ? "scale-105 shadow-lg animate-pulse"
-                          : "hover:scale-105 hover:shadow-lg"
-                      }`}
-                    >
-                      <span
-                        className={`transition-transform duration-300 ${
-                          animatedProducts.has(index) ? "translate-x-1" : "group-hover/btn:translate-x-1"
-                        }`}
-                      >
-                        Explore Demo
-                      </span>
-                      <ArrowRight
-                        className={`ml-2 h-4 w-4 transition-transform duration-300 ${
-                          animatedProducts.has(index) ? "translate-x-2" : "group-hover/btn:translate-x-2"
-                        }`}
-                      />
-                    </Button>
                   </div>
                 </div>
 
