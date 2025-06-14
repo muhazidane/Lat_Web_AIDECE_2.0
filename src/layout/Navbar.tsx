@@ -142,12 +142,14 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <Button
-            size="sm"
-            className="bg-gradient-to-r from-sky-500 to-violet-500 text-white hover:scale-105 transition-all duration-300 rounded-2xl p-5"
-          >
-            Get Started
-          </Button>
+          <a href="https://api.whatsapp.com/send/?phone=6282238366883&text&type=phone_number&app_absent=0">
+            <Button
+              size="sm"
+              className="bg-gradient-to-r from-sky-500 to-violet-500 text-white hover:scale-105 transition-all duration-300 rounded-2xl p-5"
+            >
+              Get Started
+            </Button>
+          </a>
         </div>
 
         {/* Mobile Menu Button */}

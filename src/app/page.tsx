@@ -12,10 +12,6 @@ export default function Home() {
       <ProductsSection />
       <DifferenceSection />
       <ContactSection />
-      
-
-
-
     </div>
   );
 }

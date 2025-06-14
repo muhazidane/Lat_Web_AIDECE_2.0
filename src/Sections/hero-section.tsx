@@ -10,7 +10,6 @@ import Image from "next/image"
 
 
 export default function HeroSection() {
-  const [email, setEmail] = useState("")
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
 
 
@@ -48,14 +47,15 @@ export default function HeroSection() {
               that streamline your business operations and enhance customer experiences.
             </p>
 
-
-            <Button
-              type="submit"
-              className="bg-gradient-to-r from-sky-500 to-violet-500 w-40 py-5 text-white group"
-            >
-              <span className="transition-transform duration-300 group-hover:translate-x-1">Request Demo</span>
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-2 " />
-            </Button>
+              <a href="https://api.whatsapp.com/send/?phone=6282238366883&text&type=phone_number&app_absent=0">
+                <Button
+                  type="submit"
+                  className="bg-gradient-to-r from-sky-500 to-violet-500 w-40 py-5 text-white group"
+                >
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">Request Demo</span>
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-2 " />
+                </Button>
+              </a>
 
 
             <div

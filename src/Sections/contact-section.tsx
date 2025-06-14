@@ -41,22 +41,22 @@ export default function ContactSection() {
     {
       icon: <MapPin className="h-6 w-6" />,
       title: "Visit Us",
-      details: ["123 AI Boulevard, Tech District", "San Francisco, CA 94105"],
+      details: ["Ruko Victorian Blok CC06, Jalan Bintaro Utama Sektor 3A, Kel. Pondok Karya, Kec. Pondok Aren - Tangerang Selatan, Indonesia"],
     },
     {
       icon: <Phone className="h-6 w-6" />,
       title: "Call Us",
-      details: ["+1 (555) 123-4567", "+1 (555) 987-6543"],
+      details: ["+62 822-3836-6883"],
     },
     {
       icon: <Mail className="h-6 w-6" />,
       title: "Email Us",
-      details: ["info@aidece.com", "support@aidece.com"],
+      details: ["admin@aidece.com"],
     },
     {
       icon: <Clock className="h-6 w-6" />,
       title: "Business Hours",
-      details: ["Mon - Fri: 9:00 AM - 6:00 PM", "Sat - Sun: 10:00 AM - 4:00 PM"],
+      details: ["Mon - Fri: 9:00 AM - 5:00 PM"],
     },
   ]
 
