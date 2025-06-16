@@ -1,8 +1,14 @@
 "use client"
 
 import { useEffect, useState, useRef } from "react"
-import { BarChart3, Bot, Headphones, FileText, ArrowRight, ChevronLeft, ChevronRight, Voicemail, VoicemailIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import {
+  BarChart3,
+  Bot,
+  Headphones,
+  FileText,
+  ChevronLeft,
+  ChevronRight
+} from "lucide-react"
 import { useInView } from "@/hooks/use-in-view"
 
 export default function ProductsSection() {
@@ -18,10 +24,8 @@ export default function ProductsSection() {
       title: "AI Reporting",
       description:
         "Real-time financial reporting tool with high accuracy, capable of generating dynamic charts and Excel outputs while integrating with platforms like WhatsApp for streamlined access.",
-      images: [
-        "product-demos/report-chatbot.png",
-      ],
-      imageLabels: ["Dashboard Overview"],
+      images: ["product-demos/report-chatbot.png"],
+      imageLabels: ["Report Simulation"],
       features: [
         "Real-time data processing and analytics",
         "Dynamic chart and Excel outputs",
@@ -43,7 +47,7 @@ export default function ProductsSection() {
         "product-demos/document-export.png",
         "product-demos/document-transactions.png",
       ],
-      imageLabels:["Dashboard", "Upload Documents", "Export", "Transactions"],
+      imageLabels: ["Dashboard", "Upload Documents", "Export", "Transactions"],
       features: [
         "Auto input to systems like Accurate",
         "Reads invoices, bank statements, POs",
@@ -65,7 +69,7 @@ export default function ProductsSection() {
         "product-demos/grobotik-report.png",
         "product-demos/grobotik-chatbot.png",
       ],
-      imageLabels: ["Dashboard", "Knowledge Upload", "Saled Report", "Chatbot"],
+      imageLabels: ["Dashboard", "Knowledge Upload", "Sales Report", "Chatbot"],
       features: [
         "Customizable chatbot name and style",
         "Dynamic and human-like answers",
@@ -81,13 +85,8 @@ export default function ProductsSection() {
       title: "AI Voice Agent",
       description:
         "Voice-based customer service automation that inherits all Grobotik features with added voice synthesis, supporting smart, secure conversations across languages and platforms.",
-      images: [
-        "/placeholder.svg?height=600&width=900&text=Report+Builder",
-        "/placeholder.svg?height=600&width=900&text=Template+Library",
-        "/placeholder.svg?height=600&width=900&text=Data+Processing",
-        "/placeholder.svg?height=600&width=900&text=Export+Options",
-      ],
-      imageLabels: ["Report Builder", "Template Library", "Data Processing", "Export Options"],
+      images: ["/product-demos/voice.png"],
+      imageLabels: ["Illustration"],
       features: [
         "All Grobotik features via voice interface",
         "Natural voice conversations",
@@ -99,9 +98,7 @@ export default function ProductsSection() {
       stats: { efficiency: "85%", reports: "10K+", compliance: "100%" },
     },
   ]
-  
 
-  // Initialize image indices
   useEffect(() => {
     const initialIndices: { [key: number]: number } = {}
     products.forEach((_, index) => {
@@ -110,73 +107,53 @@ export default function ProductsSection() {
     setCurrentImageIndex(initialIndices)
   }, [])
 
-  // Auto-advance images for animated products
   useEffect(() => {
     const intervals: { [key: number]: NodeJS.Timeout } = {}
-
     animatedProducts.forEach((productIndex) => {
       intervals[productIndex] = setInterval(() => {
         setCurrentImageIndex((prev) => ({
           ...prev,
           [productIndex]: (prev[productIndex] + 1) % products[productIndex].images.length,
         }))
-      }, 3000) // Change image every 3 seconds
+      }, 3000)
     })
-
-    return () => {
-      Object.values(intervals).forEach(clearInterval)
-    }
+    return () => Object.values(intervals).forEach(clearInterval)
   }, [animatedProducts, products])
-  
-  const nextImage = (productIndex: number) => {
+
+  const nextImage = (index: number) => {
     setCurrentImageIndex((prev) => ({
       ...prev,
-      [productIndex]: (prev[productIndex] + 1) % products[productIndex].images.length,
+      [index]: (prev[index] + 1) % products[index].images.length,
     }))
   }
 
-  const prevImage = (productIndex: number) => {
+  const prevImage = (index: number) => {
     setCurrentImageIndex((prev) => ({
       ...prev,
-      [productIndex]:
-        (prev[productIndex] - 1 + products[productIndex].images.length) % products[productIndex].images.length,
-    }))
-  }
-
-  const goToImage = (productIndex: number, imageIndex: number) => {
-    setCurrentImageIndex((prev) => ({
-      ...prev,
-      [productIndex]: imageIndex,
+      [index]: (prev[index] - 1 + products[index].images.length) % products[index].images.length,
     }))
   }
 
   return (
     <section ref={ref} id="products" className="py-20 bg-white overflow-hidden flex justify-center">
       <div className="container px-4 md:px-6">
-        <div
-          className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-1000 ${
-            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
-          <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-4">
+        <div className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-1000 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">
             Our{" "}
             <span className="bg-gradient-to-r from-sky-500 to-violet-500 bg-clip-text text-transparent animate-gradient">
               Products
             </span>
           </h2>
-          <p className="text-gray-600 md:text-xl">
+          <p className="text-gray-600 text-base sm:text-lg md:text-xl">
             Comprehensive AI solutions designed to transform your financial operations and enhance customer experiences.
           </p>
         </div>
 
-        {/* Timeline Style */}
         <div className="relative max-w-7xl mx-auto">
-          {/* Animated timeline line */}
           <div
             ref={timelineRef}
             className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-sky-500 to-violet-500 rounded-full overflow-hidden"
           >
-            {/* Animated blue fill */}
             <div
               className="w-full bg-gradient-to-b from-sky-500 to-violet-500 rounded-full transition-all duration-300 ease-out"
               style={{
@@ -186,129 +163,75 @@ export default function ProductsSection() {
             />
           </div>
 
-          <div className="space-y-20">
+          <div className="space-y-24">
             {products.map((product, index) => (
               <div
+                id={`product-${index}`}
                 key={index}
-                className={`flex items-center gap-12 transition-all duration-800 ${
-                  index % 2 === 0 ? "flex-row" : "flex-row-reverse"
-                } ${
+                className={`flex flex-col lg:flex-row ${
+                  index % 2 !== 0 ? "lg:flex-row-reverse" : ""
+                } items-center gap-10 transition-all duration-800 ${
                   inView
                     ? "opacity-100 translate-x-0"
                     : `opacity-0 ${index % 2 === 0 ? "-translate-x-10" : "translate-x-10"}`
                 }`}
                 style={{ transitionDelay: `${index * 200 + 600}ms` }}
               >
-
-                {/* Content with enhanced animations */}
-                <div className={`w-5/12 ${index % 2 === 0 ? "text-right pr-12" : "text-left pl-12"}`}>
-                  <div
-                    className={`bg-white rounded-2xl p-8 shadow-lg border border-gray-100 transition-all duration-700 group ${
+                <div className="w-full lg:w-5/12 px-2 lg:px-0">
+                  <div className={`bg-white rounded-2xl p-6 md:p-8 shadow-lg border border-gray-100 transition-all duration-700 group ${
+                    animatedProducts.has(index)
+                      ? "shadow-2xl -translate-y-4 rotate-1 scale-105"
+                      : "hover:shadow-2xl hover:-translate-y-2 hover:rotate-1"
+                  }`}>
+                    <div className={`bg-gradient-to-r ${product.color} text-white rounded-full w-14 h-14 flex items-center justify-center mb-4 md:w-16 md:h-16 transition-all duration-500 ${
                       animatedProducts.has(index)
-                        ? "shadow-2xl -translate-y-4 rotate-1 scale-105"
-                        : "hover:shadow-2xl hover:-translate-y-2 hover:rotate-1"
-                    }`}
-                  >
-                    <div
-                      className={`bg-gradient-to-r ${product.color} text-white rounded-full w-16 h-16 flex items-center justify-center mb-6 transition-all duration-500 ${
-                        animatedProducts.has(index)
-                          ? "scale-110 rotate-12 animate-bounce"
-                          : "group-hover:scale-110 group-hover:rotate-12"
-                      } ${index % 2 === 0 ? "ml-auto" : ""}`}
-                    >
-                      <div
-                        className={`transition-transform duration-300 ${
-                          animatedProducts.has(index) ? "scale-110 animate-pulse" : "group-hover:scale-110"
-                        }`}
-                      >
-                        {product.icon}
-                      </div>
+                        ? "scale-110 rotate-12 animate-bounce"
+                        : "group-hover:scale-110 group-hover:rotate-12"
+                    }`}>
+                      {product.icon}
                     </div>
-                    <h3
-                      className={`text-2xl font-bold mb-4 transition-colors duration-300 ${
-                        animatedProducts.has(index) ? "text-sky-600" : "group-hover:text-sky-600"
-                      }`}
-                    >
-                      {product.title}
-                    </h3>
-                    <p
-                      className={`text-gray-600 mb-6 text-base leading-relaxed transition-all duration-300 ${
-                        animatedProducts.has(index) ? "text-gray-700" : "group-hover:text-gray-700"
-                      }`}
-                    >
-                      {product.description}
-                    </p>
-                    <ul className="space-y-3 mb-8">
+                    <h3 className="text-xl sm:text-2xl font-bold mb-4">{product.title}</h3>
+                    <p className="text-gray-600 text-sm sm:text-base mb-6">{product.description}</p>
+                    <ul className="space-y-3 mb-6">
                       {product.features.map((feature, i) => (
-                        <li
-                          key={i}
-                          className={`flex items-center text-sm text-gray-600 transition-all duration-300 hover:text-gray-800 ${
-                            index % 2 === 0 ? "justify-end" : "justify-start"
-                          }`}
-                        >
-                          {index % 2 === 0 && <span className="mr-3">{feature}</span>}
-                          <div
-                            className={`w-2 h-2 bg-gradient-to-r ${product.color} rounded-full transition-all duration-300 ${
-                              animatedProducts.has(index) ? "scale-150 animate-ping" : "hover:scale-150"
-                            } ${index % 2 === 0 ? "order-last" : "mr-3"}`}
-                          />
-                          {index % 2 !== 0 && <span>{feature}</span>}
+                        <li key={i} className="flex items-center text-sm text-gray-600">
+                          <div className={`w-2 h-2 bg-gradient-to-r ${product.color} rounded-full mr-3`} />
+                          {feature}
                         </li>
                       ))}
                     </ul>
                   </div>
                 </div>
 
-                {/* Enhanced Image Slideshow - Much Larger */}
-                <div className="w-7/12">
-                  <div
-                    className={`relative rounded-2xl overflow-hidden shadow-2xl border transition-all duration-700 ${
-                      animatedProducts.has(index)
-                        ? "shadow-2xl scale-105 -rotate-1"
-                        : "group hover:shadow-2xl hover:scale-105"
-                    }`}
-                  >
-                    {/* Main Image Display */}
-                    <div className="relative h-fit lg:h-[fit] overflow-hidden bg-white">
+                <div className="w-full lg:w-7/12 px-2 lg:px-0">
+                  <div className="relative rounded-2xl overflow-hidden shadow-2xl border transition-all duration-700">
+                    <div className="relative bg-white">
                       <img
                         src={product.images[currentImageIndex[index] || 0] || "/placeholder.svg"}
                         alt={product.imageLabels[currentImageIndex[index] || 0]}
-                        className={`w-full h-full object-contain transition-all duration-700 ${
-                          animatedProducts.has(index) ? "scale-110" : ""
-                        }`}
+                        className="w-full h-auto object-contain max-h-[300px] sm:max-h-[400px] md:max-h-[500px] transition-all duration-700"
                       />
 
-                      {/* Navigation Arrows */}
                       <button
                         onClick={() => prevImage(index)}
-                        className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-3 shadow-lg transition-all duration-300 hover:scale-110 z-10"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2 shadow-lg z-10"
                       >
                         <ChevronLeft className="h-5 w-5 text-gray-800" />
                       </button>
-
                       <button
                         onClick={() => nextImage(index)}
-                        className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-3 shadow-lg transition-all duration-300 hover:scale-110 z-10"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white rounded-full p-2 shadow-lg z-10"
                       >
                         <ChevronRight className="h-5 w-5 text-gray-800" />
                       </button>
 
-                      {/* Image Label */}
-                      <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg px-4 py-2 shadow-lg hover:opacity-0 transition-all duration-300">
-                        <span className="text-sm font-semibold text-gray-800">
-                          {product.imageLabels[currentImageIndex[index] || 0]}
-                        </span>
+                      <div className="absolute top-4 left-4 bg-white/90 rounded-lg px-3 py-1 text-sm font-semibold text-gray-800 shadow">
+                        {product.imageLabels[currentImageIndex[index] || 0]}
                       </div>
-
-                      {/* Image Counter */}
-                      <div className="absolute top-4 right-4 bg-black/70 backdrop-blur-sm rounded-full px-3 py-1">
-                        <span className="text-white text-sm font-bold">
-                          {(currentImageIndex[index] || 0) + 1} / {product.images.length}
-                        </span>
+                      <div className="absolute top-4 right-4 bg-black/70 text-white text-xs rounded-full px-2 py-0.5">
+                        {(currentImageIndex[index] || 0) + 1} / {product.images.length}
                       </div>
-
                     </div>
-
                   </div>
                 </div>
               </div>
@@ -316,61 +239,6 @@ export default function ProductsSection() {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes float {
-          0%,
-          100% {
-            transform: translateY(0px) rotate(0deg);
-          }
-          50% {
-            transform: translateY(-15px) rotate(180deg);
-          }
-        }
-
-        @keyframes slideInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        @keyframes countUp {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .animate-float {
-          animation: float infinite ease-in-out;
-        }
-
-        .animate-slideInUp {
-          animation: slideInUp 0.8s ease-out both;
-        }
-
-        .animate-countUp {
-          animation: countUp 0.8s ease-out both;
-        }
-
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-      `}</style>
     </section>
   )
 }

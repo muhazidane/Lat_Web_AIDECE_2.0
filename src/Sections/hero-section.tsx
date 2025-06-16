@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { ArrowRight, BarChart3, Bot, Headphones } from "lucide-react"
 import { useInView } from "@/hooks/use-in-view"
 import Image from "next/image"
+import { scrollToSection } from "@/utils/scrollToSection"
 
 
 export default function HeroSection() {
@@ -33,7 +34,7 @@ export default function HeroSection() {
                 inView ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-10"
               }`}
             >
-              Intelligent Financial Solutions Powered by{" "}
+              Intelligent Business Solutions Powered by{" "}
               <span className="bg-gradient-to-r from-sky-500 to-violet-500 bg-clip-text text-transparent animate-gradient">
                 AI
               </span>
@@ -47,15 +48,15 @@ export default function HeroSection() {
               that streamline your business operations and enhance customer experiences.
             </p>
 
-              <a href="https://api.whatsapp.com/send/?phone=6282238366883&text&type=phone_number&app_absent=0">
                 <Button
                   type="submit"
+                  onClick={() => scrollToSection("contact", 30)}
                   className="bg-gradient-to-r from-sky-500 to-violet-500 w-40 py-5 text-white group"
                 >
                   <span className="transition-transform duration-300 group-hover:translate-x-1">Request Demo</span>
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-2 " />
                 </Button>
-              </a>
+
 
 
             <div
@@ -95,7 +96,7 @@ export default function HeroSection() {
                 >
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                <span>14-day free trial</span>
+                <span>Free Demo</span>
               </div>
             </div>
           </div>

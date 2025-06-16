@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Facebook, Twitter, Linkedin, Instagram, Github, ArrowUp, Mail, Phone, Youtube } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
+import { scrollToSection } from "@/utils/scrollToSection"
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -59,44 +60,36 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3">
               <li>
-                <Link
-                  href="#"
+                <button 
+                  onClick={() => scrollToSection("product-0", 100)}
                   className="text-gray-600 hover:text-sky-600 transition-colors duration-300 hover:translate-x-1 inline-block"
                 >
-                  Financial Analysis
-                </Link>
+                  AI Reporting
+                </button>
               </li>
               <li>
-                <Link
-                  href="#"
+                <button
+                  onClick={() => scrollToSection("product-1", 100)}
                   className="text-gray-600 hover:text-sky-600 transition-colors duration-300 hover:translate-x-1 inline-block"
                 >
-                  AI Chatbots
-                </Link>
+                  AI Document Reading
+                </button>
               </li>
               <li>
-                <Link
-                  href="#"
+                <button
+                  onClick={() => scrollToSection("product-2", 100)}
                   className="text-gray-600 hover:text-sky-600 transition-colors duration-300 hover:translate-x-1 inline-block"
                 >
-                  Voice Agents
-                </Link>
+                  Grobotik Chatbot
+                </button>
               </li>
               <li>
-                <Link
-                  href="#"
+                <button
+                  onClick={() => scrollToSection("product-3", 100)}
                   className="text-gray-600 hover:text-sky-600 transition-colors duration-300 hover:translate-x-1 inline-block"
                 >
-                  Predictive Analytics
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#"
-                  className="text-gray-600 hover:text-sky-600 transition-colors duration-300 hover:translate-x-1 inline-block"
-                >
-                  Custom AI Solutions
-                </Link>
+                  AI Voice Agent
+                </button>
               </li>
             </ul>
           </div>
@@ -108,28 +101,36 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3">
               <li>
-                <Link
-                  href="#"
+                <button
+                  onClick={() => scrollToSection("about")}
                   className="text-gray-600 hover:text-sky-600 transition-colors duration-300 hover:translate-x-1 inline-block"
                 >
                   About Us
-                </Link>
+                </button>
               </li>
               <li>
-                <Link
-                  href="#"
+                <button
+                  onClick={() => scrollToSection("products")}
                   className="text-gray-600 hover:text-sky-600 transition-colors duration-300 hover:translate-x-1 inline-block"
                 >
                   Products
-                </Link>
+                </button>
               </li>
               <li>
-                <Link
-                  href="#"
+                <button
+                  onClick={() => scrollToSection("difference")}
                   className="text-gray-600 hover:text-sky-600 transition-colors duration-300 hover:translate-x-1 inline-block"
                 >
-                  What Sets Us Apart
-                </Link>
+                  Why Choose Us
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection("contact")}
+                  className="text-gray-600 hover:text-sky-600 transition-colors duration-300 hover:translate-x-1 inline-block"
+                >
+                  Contact
+                </button>
               </li>
              
             </ul>
@@ -172,19 +173,14 @@ export default function Footer() {
       Contact Us
     </Button>
   </a>
-  <a
-    href="https://api.whatsapp.com/send/?phone=6282238366883&text&type=phone_number&app_absent=0"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="block hover:cursor-pointer"
-  >
+
     <Button
+    onClick={() => scrollToSection("contact")}
       variant="outline"
       className="w-full border-sky-200 hover:border-sky-500 text-sky-700 hover:text-sky-800 transition-all duration-300 hover:scale-105"
     >
       Schedule Demo
     </Button>
-  </a>
 </div>
 
           </div>

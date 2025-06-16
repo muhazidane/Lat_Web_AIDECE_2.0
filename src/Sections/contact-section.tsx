@@ -34,7 +34,6 @@ export default function ContactSection() {
       phone: "",
       message: "",
     })
-    alert("Thanks for your message! We'll be in touch soon.")
   }
 
   const contactInfo = [
@@ -123,14 +122,16 @@ export default function ContactSection() {
             >
               <h4 className="font-semibold mb-2">Need Immediate Assistance?</h4>
               <p className="text-sky-100 mb-4">
-                Our support team is available 24/7 to help with any urgent questions or technical issues.
+                Our support team is available to help with any question.
               </p>
-              <Button
-                variant="secondary"
-                className="bg-white text-sky-600 hover:bg-gray-100 hover:scale-105 transition-transform duration-300"
-              >
-                Contact Support
-              </Button>
+              <a href="https://api.whatsapp.com/send/?phone=6282238366883&text&type=phone_number&app_absent=0">
+                <Button
+                  variant="secondary"
+                  className="bg-white text-sky-600 hover:bg-gray-100 hover:scale-105 transition-transform duration-300"
+                >
+                  Contact Support
+                </Button>
+              </a>
             </div>
           </div>
 
@@ -220,13 +221,47 @@ export default function ContactSection() {
                   className="transition-all duration-300 focus:border-sky-500 focus:ring-sky-500"
                 />
               </div>
-
               <Button
-                type="submit"
-                className="w-full bg-gradient-to-r from-sky-500 to-violet-500 hover:from-sky-600 hover:to-violet-600 text-white py-3 hover:scale-[1.02] transition-transform duration-300"
-              >
-                Send Message
-              </Button>
+  type="button"
+  onClick={() => {
+    const { name, email, company, message } = formData;
+
+    // Basic validation
+    if (!name || !email || !company || !message) {
+      alert("Please fill in all required fields.");
+      return;
+    }
+    if (formData.phone && !/^\+?[0-9\s-]+$/.test(formData.phone)) {
+      alert("Please enter a valid phone number.");
+      return;
+    }
+
+    if(!/\S+@\S+\.\S+/.test(email)) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+
+    if (message.length < 10) {
+      alert("Message must be at least 10 characters long.");
+      return;
+    }
+
+    if(!formData.phone){
+      formData.phone = "Not provided";
+    }
+
+    const subject = encodeURIComponent("Request for Demo");
+    const body = encodeURIComponent(
+      `Hi AI.DECE Team,\n\nI would like to request a demo. Here are some details:\n- Name: ${name}\n- Email: ${email}\n- Company: ${company}\n- Phone: ${formData.phone}\n- Message: ${message}\n\nThank you.`
+    );
+
+    window.location.href = `mailto:admin@aidece.com?subject=${subject}&body=${body}`;
+  }}
+  className="w-full h-12 bg-gradient-to-r from-sky-500 to-violet-500 hover:from-sky-600 hover:to-violet-600 text-white py-3 hover:scale-[1.02] transition-transform duration-300"
+>
+  Send Message
+</Button>
+
             </form>
           </div>
         </div>

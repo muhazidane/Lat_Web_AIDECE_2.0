@@ -3,15 +3,32 @@
 import { Users, Target, Award, Globe } from "lucide-react"
 import { useInView } from "@/hooks/use-in-view"
 import Image from "next/image"
+import { Cpu, Users2, Wrench, Handshake } from "lucide-react"
 
 export default function AboutSection() {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
 
   const stats = [
-    { icon: <Users className="h-8 w-8" />, value: "500+", label: "Happy Clients" },
-    { icon: <Target className="h-8 w-8" />, value: "99.9%", label: "Uptime" },
-    { icon: <Award className="h-8 w-8" />, value: "50+", label: "Awards Won" },
-    { icon: <Globe className="h-8 w-8" />, value: "25+", label: "Countries" },
+    {
+      icon: <Cpu className="h-6 w-6" />,
+      value: "Next-Gen",
+      label: "AI Technology",
+    },
+    {
+      icon: <Users2 className="h-6 w-6" />,
+      value: "Expert-Led",
+      label: "Data Teams",
+    },
+    {
+      icon: <Wrench className="h-6 w-6" />,
+      value: "Fully Custom",
+      label: "AI Solutions",
+    },
+    {
+      icon: <Handshake className="h-6 w-6" />,
+      value: "End-to-End",
+      label: "Client Support",
+    },
   ]
 
   return (
@@ -54,7 +71,7 @@ export default function AboutSection() {
             <div className="bg-gradient-to-r from-sky-500 to-violet-500 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2">
               {stat.icon}
             </div>
-            <div className="text-2xl font-bold text-white">{stat.value}</div>
+            <div className="text-xl font-bold text-white">{stat.value}</div>
             <div className="text-xs text-gray-400">{stat.label}</div>
           </div>
         ))}
@@ -80,7 +97,7 @@ export default function AboutSection() {
           inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}
       >
-        Founded in 2020, AI.DECE has been at the forefront of revolutionizing financial operations through artificial
+        Founded in 2023, AI.DECE has been at the forefront of revolutionizing financial operations through artificial
         intelligence. We specialize in creating intelligent solutions that transform how businesses handle financial
         tasks, customer interactions, and decision-making processes.
       </p>

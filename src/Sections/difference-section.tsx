@@ -2,6 +2,7 @@
 
 import { Shield, Zap, Users, Cog, Award, Clock, Computer, Wrench, Handshake, Server, LineChart, Cpu, Users2 } from "lucide-react"
 import { useInView } from "@/hooks/use-in-view"
+import { scrollToSection } from "@/utils/scrollToSection"
 
 export default function DifferenceSection() {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
@@ -97,10 +98,11 @@ export default function DifferenceSection() {
               Difference?
             </h3>
             <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-              Join hundreds of companies that have already transformed their financial operations with our AI solutions.
+              Join us and transform your business operations with our AI solutions.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="bg-gradient-to-r from-sky-500 to-violet-500 hover:from-sky-600 hover:to-violet-600 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105">
+              <button onClick={() => scrollToSection("contact")}
+               className="bg-gradient-to-r from-sky-500 to-violet-500 hover:from-sky-600 hover:to-violet-600 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105">
                 Schedule a Demo
               </button>
             </div>
