@@ -1,7 +1,6 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -22,18 +21,6 @@ export default function ContactSection() {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log("Form submitted:", formData)
-    setFormData({
-      name: "",
-      email: "",
-      company: "",
-      phone: "",
-      message: "",
-    })
   }
 
   const contactInfo = [
@@ -61,7 +48,7 @@ export default function ContactSection() {
 
   return (
     <section ref={ref} id="contact" className="py-20 bg-white flex justify-center">
-      <div className="container px-4 md:px-6 " >
+      <div className="container px-4 md:px-6">
         <div
           className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-1000 ${
             inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
@@ -142,7 +129,7 @@ export default function ContactSection() {
             }`}
           >
             <h3 className="text-2xl font-bold mb-6">Send Us a Message</h3>
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form className="space-y-6">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium mb-2">
@@ -155,7 +142,6 @@ export default function ContactSection() {
                     onChange={handleChange}
                     required
                     placeholder="John Doe"
-                    className="transition-all duration-300 focus:border-sky-500 focus:ring-sky-500"
                   />
                 </div>
                 <div>
@@ -170,7 +156,6 @@ export default function ContactSection() {
                     onChange={handleChange}
                     required
                     placeholder="john@company.com"
-                    className="transition-all duration-300 focus:border-sky-500 focus:ring-sky-500"
                   />
                 </div>
               </div>
@@ -187,7 +172,6 @@ export default function ContactSection() {
                     onChange={handleChange}
                     required
                     placeholder="Your Company"
-                    className="transition-all duration-300 focus:border-sky-500 focus:ring-sky-500"
                   />
                 </div>
                 <div>
@@ -200,8 +184,7 @@ export default function ContactSection() {
                     type="tel"
                     value={formData.phone}
                     onChange={handleChange}
-                    placeholder="+1 (555) 123-4567"
-                    className="transition-all duration-300 focus:border-sky-500 focus:ring-sky-500"
+                    placeholder="+62 812 3456 7890"
                   />
                 </div>
               </div>
@@ -218,50 +201,56 @@ export default function ContactSection() {
                   required
                   placeholder="Tell us about your needs and how we can help..."
                   rows={5}
-                  className="transition-all duration-300 focus:border-sky-500 focus:ring-sky-500"
                 />
               </div>
+
               <Button
-  type="button"
-  onClick={() => {
-    const { name, email, company, message } = formData;
+                type="button"
+                onClick={() => {
+                  const { name, email, company, message, phone } = formData;
 
-    // Basic validation
-    if (!name || !email || !company || !message) {
-      alert("Please fill in all required fields.");
-      return;
-    }
-    if (formData.phone && !/^\+?[0-9\s-]+$/.test(formData.phone)) {
-      alert("Please enter a valid phone number.");
-      return;
-    }
+                  if (!name || !email || !company || !message) {
+                    alert("Mohon lengkapi semua bidang yang wajib diisi.");
+                    return;
+                  }
 
-    if(!/\S+@\S+\.\S+/.test(email)) {
-      alert("Please enter a valid email address.");
-      return;
-    }
+                  if (phone && !/^\+?[0-9\s-]+$/.test(phone)) {
+                    alert("Nomor telepon tidak valid.");
+                    return;
+                  }
 
-    if (message.length < 10) {
-      alert("Message must be at least 10 characters long.");
-      return;
-    }
+                  if (!/\S+@\S+\.\S+/.test(email)) {
+                    alert("Alamat email tidak valid.");
+                    return;
+                  }
 
-    if(!formData.phone){
-      formData.phone = "Not provided";
-    }
+                  if (message.length < 10) {
+                    alert("Pesan harus berisi minimal 10 karakter.");
+                    return;
+                  }
 
-    const subject = encodeURIComponent("Request for Demo");
-    const body = encodeURIComponent(
-      `Hi AI.DECE Team,\n\nI would like to request a demo. Here are some details:\n- Name: ${name}\n- Email: ${email}\n- Company: ${company}\n- Phone: ${formData.phone}\n- Message: ${message}\n\nThank you.`
-    );
+                  const finalPhone = phone || "Not provided";
 
-    window.location.href = `mailto:admin@aidece.com?subject=${subject}&body=${body}`;
-  }}
-  className="w-full h-12 bg-gradient-to-r from-sky-500 to-violet-500 hover:from-sky-600 hover:to-violet-600 text-white py-3 hover:scale-[1.02] transition-transform duration-300"
->
-  Send Message
-</Button>
+                  const subject = encodeURIComponent("Request for Demo");
+                  const body = encodeURIComponent(
+                    `Hi AI.DECE Team,\n\nI would like to request a demo. Here are some details:\n- Name: ${name}\n- Email: ${email}\n- Company: ${company}\n- Phone: ${finalPhone}\n- Message: ${message}\n\nThank you.`
+                  );
 
+                  window.location.href = `mailto:admin@aidece.com?subject=${subject}&body=${body}`;
+
+                  // Kosongkan form setelah kirim
+                  setFormData({
+                    name: "",
+                    email: "",
+                    company: "",
+                    phone: "",
+                    message: "",
+                  });
+                }}
+                className="w-full h-12 bg-gradient-to-r from-sky-500 to-violet-500 hover:from-sky-600 hover:to-violet-600 text-white py-3 hover:scale-[1.02] transition-transform duration-300"
+              >
+                Send Message
+              </Button>
             </form>
           </div>
         </div>

@@ -97,7 +97,7 @@ export default function AboutSection() {
           inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}
       >
-        Founded in 2023, AI.DECE has been at the forefront of revolutionizing financial operations through artificial
+        Founded in 2024, AI.DECE has been at the forefront of revolutionizing financial operations through artificial
         intelligence. We specialize in creating intelligent solutions that transform how businesses handle financial
         tasks, customer interactions, and decision-making processes.
       </p>
