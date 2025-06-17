@@ -55,7 +55,7 @@ export default function ProductsSection() {
       icon: <FileText className="h-8 w-8" />,
       title: "AI Document Reading",
       description:
-        "Smart automation for document ingestion and system input—extracting critical data from invoices, bank statements, POs, and more with automated input to other systems such as Accurate.",
+        "Smart automation for document ingestion and system input—extracting critical data from invoices, bank statements, POs, and more with automated input to other systems such as Accurate. And also, Automatic real-time analysis and checking for data or input errors in documents.",
       images: [
         "product-demos/document-dashboard.png",
         "product-demos/document-upload.png",
@@ -70,6 +70,7 @@ export default function ProductsSection() {
       ],
       features: [
         "Auto input to systems like Accurate",
+        "Automatic real-time analysis and checking for data or input errors in documents",
         "Reads invoices, bank statements, PO, and more",
         "Real-time reconciliation and dashboards",
         "Auto-categorization of document types",

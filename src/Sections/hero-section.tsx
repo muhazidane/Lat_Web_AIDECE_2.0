@@ -52,8 +52,9 @@ export default function HeroSection() {
               }`}
             >
               AI.DECE delivers cutting-edge AI solutions for financial tasks,
-              intelligent chatbots, and voice agents that streamline your
-              business operations and enhance customer experiences.
+              data analysis, document analysis, intelligent chatbots, and voice
+              agents that streamline your business operations and enhance
+              customer experiences.
             </p>
 
             <Button

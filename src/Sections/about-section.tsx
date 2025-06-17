@@ -114,8 +114,9 @@ export default function AboutSection() {
                 Founded in 2024, AI.DECE has been at the forefront of
                 revolutionizing financial operations through artificial
                 intelligence. We specialize in creating intelligent solutions
-                that transform how businesses handle financial tasks, customer
-                interactions, and decision-making processes.
+                that transform how businesses handle financial tasks,data
+                analysis, document analysis, customer interactions, and
+                decision-making processes.
               </p>
               <p
                 className={`transition-all duration-1000 delay-200 ${
@@ -124,10 +125,10 @@ export default function AboutSection() {
                     : "opacity-0 translate-y-10"
                 }`}
               >
-                Our team of expert AI engineers, financial analysts, and
-                customer experience specialists work together to deliver
-                cutting-edge solutions that drive real business value. We
-                believe that AI should be accessible, reliable, and
+                Our team of expert AI engineers, financial analysts, data
+                analysis and customer experience specialists work together to
+                deliver cutting-edge solutions that drive real business value.
+                We believe that AI should be accessible, reliable, and
                 transformative for businesses of all sizes.
               </p>
               <p
@@ -137,10 +138,10 @@ export default function AboutSection() {
                     : "opacity-0 translate-y-10"
                 }`}
               >
-                From automated financial analysis to intelligent chatbots and
-                voice agents, we're committed to helping our clients achieve
-                operational excellence through the power of artificial
-                intelligence.
+                From automated financial analysis, data analysis, document
+                analysis, chatbots and voice agents, we're committed to helping
+                our clients achieve operational excellence through the power of
+                artificial intelligence.
               </p>
             </div>
           </div>
