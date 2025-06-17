@@ -53,6 +53,33 @@ export default function ProductsSection() {
     },
     {
       icon: <FileText className="h-8 w-8" />,
+      title: "AI Document Mastering",
+      description:
+        "Smart AI system to help you organize, search, and ask anything from your documents — all automatically with AI.",
+      images: [
+        "product-demos/report-chatbot.png",
+        "product-demos/report-chatbot-diagram.png",
+        "product-demos/report-chatbot-excel.png",
+        "product-demos/report-chatbot-excel2.png",
+      ],
+      imageLabels: [
+        "Report Simulation",
+        "Report Simulation Diagram",
+        "Report Simulation Excel",
+        "Excel File Output",
+      ],
+      features: [
+        "AI puts each file in the right folder, even if you upload many at once (AI Grouping Document)",
+        "Find any document just by what’s inside it — no need to remember the name (AI Smart Searching)",
+        "Ask questions, and the AI will answer based on your documents (AI Smart Chatbot)",
+        "Features work together to save time and make your work easier",
+        "Can run on your own server or in the cloud, with full data protection",
+      ],
+      color: "from-purple-500 to-pink-500",
+      stats: { satisfaction: "98%", response: "<2s", languages: "25+" },
+    },
+    {
+      icon: <FileText className="h-8 w-8" />,
       title: "AI Document Reading",
       description:
         "Smart automation for document ingestion and system input—extracting critical data from invoices, bank statements, POs, and more with automated input to other systems such as Accurate. And also, Automatic real-time analysis and checking for data or input errors in documents.",
@@ -76,7 +103,7 @@ export default function ProductsSection() {
         "Auto-categorization of document types",
         "Supports ZIP and bulk uploads",
       ],
-      color: "from-purple-500 to-pink-500",
+      color: "from-blue-500 to-cyan-500",
       stats: { satisfaction: "98%", response: "<2s", languages: "25+" },
     },
     {

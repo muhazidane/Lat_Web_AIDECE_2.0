@@ -117,14 +117,14 @@ export default function HeroSection() {
               inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
             }`}
           >
-            <div className="relative rounded-xl overflow-hidden ">
+            <div className="relative rounded-xl overflow-hidden">
               {/* <img
                 src="/placeholder.svg?height=600&width=800"
                 alt="AI.DECE platform dashboard"
                 className="w-full aspect-[4/3] object-cover"
               /> */}
               <Image
-                src="/hero.png"
+                src="/new-hero.png"
                 alt="AI.DECE platform dashboard"
                 width={800}
                 height={600}
@@ -133,14 +133,14 @@ export default function HeroSection() {
               <div className="absolute bottom-0 left-0 right-0 p-6 text-white bg-gradient-to-t from-gray-800/90">
                 <h3 className="text-xl font-semibold">AI.DECE</h3>
                 <p className="text-sm opacity-90">
-                  Intelligent insights for your business finances
+                  Intelligent insights for your business solutions
                 </p>
               </div>
               {/* <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div> */}
             </div>
 
             {/* Floating feature cards */}
-            <div
+            {/* <div
               className={`absolute -top-6 -right-6 bg-white rounded-lg p-4 shadow-lg border hidden md:flex items-center gap-3 transition-all duration-1000 delay-700 ${
                 inView
                   ? "opacity-100 translate-y-0"
@@ -170,8 +170,8 @@ export default function HeroSection() {
                 <h4 className="font-medium text-sm">AI Chatbots</h4>
                 <p className="text-xs text-gray-500">24/7 customer support</p>
               </div>
-            </div>
-
+            </div> */}
+            {/* 
             <div
               className={`absolute top-1/2 -right-4 transform -translate-y-1/2 bg-white rounded-lg p-4 shadow-lg border hidden lg:flex items-center gap-3 transition-all duration-1000 delay-900 ${
                 inView
@@ -186,7 +186,7 @@ export default function HeroSection() {
                 <h4 className="font-medium text-sm">Voice Agents</h4>
                 <p className="text-xs text-gray-500">Natural conversations</p>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
