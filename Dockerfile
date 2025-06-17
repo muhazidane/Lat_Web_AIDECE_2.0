@@ -1,21 +1,42 @@
-# 1. Gunakan image Node.js resmi
-FROM node:18-alpine
+# ========================
+# 🔨 Stage 1: Build Stage
+# ========================
+FROM node:18-alpine AS builder
 
-# 2. Atur direktori kerja
+# Set work directory
 WORKDIR /app
 
-# 3. Salin file dependency
+# Copy only dependencies files
 COPY package.json package-lock.json* ./
 
-# 4. Install dependencies
+# Install dependencies
 RUN npm install
 
-# 5. Salin semua source code
+# Copy all project files
 COPY . .
 
-# 6. Build project Next.js
+# Build Next.js (TypeScript, Pages, etc.)
 RUN npm run build
 
-# 7. Jalankan server Next.js
+# ============================
+# 🚀 Stage 2: Production Image
+# ============================
+FROM node:18-alpine AS runner
+
+# Set environment to production
+ENV NODE_ENV=production
+
+# Working directory
+WORKDIR /app
+
+# Hanya salin produksi build
+COPY --from=builder /app/package.json ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/.next ./.next
+COPY --from=builder /app/public ./public
+
+# Expose port Next.js
 EXPOSE 3000
+
+# Jalankan app
 CMD ["npm", "start"]
