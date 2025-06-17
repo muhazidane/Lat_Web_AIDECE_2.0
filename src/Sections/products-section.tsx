@@ -29,8 +29,18 @@ export default function ProductsSection() {
       title: "AI Reporting",
       description:
         "Real-time financial reporting tool with high accuracy, capable of generating dynamic charts and Excel outputs while integrating with platforms like WhatsApp for streamlined access.",
-      images: ["product-demos/report-chatbot.png"],
-      imageLabels: ["Report Simulation"],
+      images: [
+        "product-demos/report-chatbot.png",
+        "product-demos/report-chatbot-diagram.png",
+        "product-demos/report-chatbot-excel.png",
+        "product-demos/report-chatbot-excel2.png",
+      ],
+      imageLabels: [
+        "Report Simulation",
+        "Report Simulation Diagram",
+        "Report Simulation Excel",
+        "Excel File Output",
+      ],
       features: [
         "Real-time data processing and analytics",
         "Dynamic chart and Excel outputs",
@@ -45,17 +55,22 @@ export default function ProductsSection() {
       icon: <FileText className="h-8 w-8" />,
       title: "AI Document Reading",
       description:
-        "Smart automation for document ingestion and system input—extracting data from invoices, bank statements, and POs with reconciliation, auto-classification, and live dashboards.",
+        "Smart automation for document ingestion and system input—extracting critical data from invoices, bank statements, POs, and more with automated input to other systems such as Accurate.",
       images: [
         "product-demos/document-dashboard.png",
         "product-demos/document-upload.png",
+        "product-demos/document-result.png",
         "product-demos/document-export.png",
-        "product-demos/document-transactions.png",
       ],
-      imageLabels: ["Dashboard", "Upload Documents", "Export", "Transactions"],
+      imageLabels: [
+        "Dashboard",
+        "Upload Documents",
+        "Result extraction",
+        "Export",
+      ],
       features: [
         "Auto input to systems like Accurate",
-        "Reads invoices, bank statements, POs",
+        "Reads invoices, bank statements, PO, and more",
         "Real-time reconciliation and dashboards",
         "Auto-categorization of document types",
         "Supports ZIP and bulk uploads",
@@ -98,6 +113,7 @@ export default function ProductsSection() {
         "Multilingual voice processing",
         "Conversation analysis and reporting",
         "Secure on-premise voice data handling",
+        "Automatic recall and follow-up to re-engage customers",
       ],
       color: "from-orange-500 to-red-500",
       stats: { efficiency: "85%", reports: "10K+", compliance: "100%" },

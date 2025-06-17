@@ -42,21 +42,21 @@ export default function Footer() {
             </p>
             <div className="flex space-x-4">
               <Link
-                href="#"
+                href="https://facebook.com"
                 className="text-gray-500 hover:text-sky-600 transition-colors duration-300 hover:scale-110 transform"
               >
                 <Facebook size={20} />
                 <span className="sr-only">Facebook</span>
               </Link>
               <Link
-                href="#"
+                href="https://youtube.com"
                 className="text-gray-500 hover:text-sky-600 transition-colors duration-300 hover:scale-110 transform"
               >
                 <Youtube size={20} />
                 <span className="sr-only">Youtube</span>
               </Link>
               <Link
-                href="#"
+                href="https://www.instagram.com/ai.dece?igsh=ajN1bDVyeGVtZjZw"
                 className="text-gray-500 hover:text-sky-600 transition-colors duration-300 hover:scale-110 transform"
               >
                 <Instagram size={20} />

@@ -164,7 +164,7 @@ export default function ContactSection() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    placeholder="John Doe"
+                    placeholder="Ivan Sitanaya"
                   />
                 </div>
                 <div>
@@ -181,7 +181,7 @@ export default function ContactSection() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    placeholder="john@company.com"
+                    placeholder="ivan@gmail.com"
                   />
                 </div>
               </div>

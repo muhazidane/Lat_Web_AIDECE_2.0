@@ -27,20 +27,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (<>
-    <head>
-    <title>AI.DECE</title>
-    <link rel="icon" href="/logo.png" />
-    </head>
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <Navbar />
-        {children}
-        <Footer />
-      </body>
-    </html>
+  return (
+    <>
+      <head>
+        <title>AI.DECE</title>
+        <link rel="icon" href="/only-logo.png" />
+      </head>
+      <html lang="en">
+        <body
+          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        >
+          <Navbar />
+          {children}
+          <Footer />
+        </body>
+      </html>
     </>
   );
 }
