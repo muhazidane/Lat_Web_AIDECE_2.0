@@ -57,16 +57,14 @@ export default function ProductsSection() {
       description:
         "Smart AI system to help you organize, search, and ask anything from your documents — all automatically with AI.",
       images: [
-        "product-demos/report-chatbot.png",
-        "product-demos/report-chatbot-diagram.png",
-        "product-demos/report-chatbot-excel.png",
-        "product-demos/report-chatbot-excel2.png",
+        "product-demos/mastering-document-grouping.png",
+        "product-demos/mastering-document-searching.png",
+        "product-demos/mastering-document-chatbot.png",
       ],
       imageLabels: [
-        "Report Simulation",
-        "Report Simulation Diagram",
-        "Report Simulation Excel",
-        "Excel File Output",
+        "AI Grouping Document",
+        "AI Smart Searching",
+        "AI Smart Chatbot",
       ],
       features: [
         "AI puts each file in the right folder, even if you upload many at once (AI Grouping Document)",
@@ -134,7 +132,7 @@ export default function ProductsSection() {
       description:
         "Voice-based customer service automation that inherits all Grobotik features with added voice synthesis, supporting smart, secure conversations across languages and platforms.",
       images: ["/product-demos/voice.png"],
-      imageLabels: ["Illustration"],
+      imageLabels: ["Voice call"],
       features: [
         "All Grobotik features via voice interface",
         "Natural voice conversations",
