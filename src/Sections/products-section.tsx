@@ -1,22 +1,27 @@
-"use client"
+"use client";
+/* eslint-disable */
 
-import { useEffect, useState, useRef } from "react"
+import { useEffect, useState, useRef } from "react";
 import {
   BarChart3,
   Bot,
   Headphones,
   FileText,
   ChevronLeft,
-  ChevronRight
-} from "lucide-react"
-import { useInView } from "@/hooks/use-in-view"
+  ChevronRight,
+} from "lucide-react";
+import { useInView } from "@/hooks/use-in-view";
 
 export default function ProductsSection() {
-  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
-  const [scrollProgress, setScrollProgress] = useState(0)
-  const [animatedProducts, setAnimatedProducts] = useState<Set<number>>(new Set())
-  const [currentImageIndex, setCurrentImageIndex] = useState<{ [key: number]: number }>({})
-  const timelineRef = useRef<HTMLDivElement>(null)
+  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [animatedProducts, setAnimatedProducts] = useState<Set<number>>(
+    new Set()
+  );
+  const [currentImageIndex, setCurrentImageIndex] = useState<{
+    [key: number]: number;
+  }>({});
+  const timelineRef = useRef<HTMLDivElement>(null);
 
   const products = [
     {
@@ -97,47 +102,58 @@ export default function ProductsSection() {
       color: "from-orange-500 to-red-500",
       stats: { efficiency: "85%", reports: "10K+", compliance: "100%" },
     },
-  ]
+  ];
 
   useEffect(() => {
-    const initialIndices: { [key: number]: number } = {}
+    const initialIndices: { [key: number]: number } = {};
     products.forEach((_, index) => {
-      initialIndices[index] = 0
-    })
-    setCurrentImageIndex(initialIndices)
-  }, [])
+      initialIndices[index] = 0;
+    });
+    setCurrentImageIndex(initialIndices);
+  }, []);
 
   useEffect(() => {
-    const intervals: { [key: number]: NodeJS.Timeout } = {}
+    const intervals: { [key: number]: NodeJS.Timeout } = {};
     animatedProducts.forEach((productIndex) => {
       intervals[productIndex] = setInterval(() => {
         setCurrentImageIndex((prev) => ({
           ...prev,
-          [productIndex]: (prev[productIndex] + 1) % products[productIndex].images.length,
-        }))
-      }, 3000)
-    })
-    return () => Object.values(intervals).forEach(clearInterval)
-  }, [animatedProducts, products])
+          [productIndex]:
+            (prev[productIndex] + 1) % products[productIndex].images.length,
+        }));
+      }, 3000);
+    });
+    return () => Object.values(intervals).forEach(clearInterval);
+  }, [animatedProducts, products]);
 
   const nextImage = (index: number) => {
     setCurrentImageIndex((prev) => ({
       ...prev,
       [index]: (prev[index] + 1) % products[index].images.length,
-    }))
-  }
+    }));
+  };
 
   const prevImage = (index: number) => {
     setCurrentImageIndex((prev) => ({
       ...prev,
-      [index]: (prev[index] - 1 + products[index].images.length) % products[index].images.length,
-    }))
-  }
+      [index]:
+        (prev[index] - 1 + products[index].images.length) %
+        products[index].images.length,
+    }));
+  };
 
   return (
-    <section ref={ref} id="products" className="py-20 bg-white overflow-hidden flex justify-center">
+    <section
+      ref={ref}
+      id="products"
+      className="py-20 bg-white overflow-hidden flex justify-center"
+    >
       <div className="container px-4 md:px-6">
-        <div className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-1000 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
+        <div
+          className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-1000 ${
+            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+          }`}
+        >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">
             Our{" "}
             <span className="bg-gradient-to-r from-sky-500 to-violet-500 bg-clip-text text-transparent animate-gradient">
@@ -145,7 +161,8 @@ export default function ProductsSection() {
             </span>
           </h2>
           <p className="text-gray-600 text-base sm:text-lg md:text-xl">
-            Comprehensive AI solutions designed to transform your financial operations and enhance customer experiences.
+            Comprehensive AI solutions designed to transform your financial
+            operations and enhance customer experiences.
           </p>
         </div>
 
@@ -173,29 +190,46 @@ export default function ProductsSection() {
                 } items-center gap-10 transition-all duration-800 ${
                   inView
                     ? "opacity-100 translate-x-0"
-                    : `opacity-0 ${index % 2 === 0 ? "-translate-x-10" : "translate-x-10"}`
+                    : `opacity-0 ${
+                        index % 2 === 0 ? "-translate-x-10" : "translate-x-10"
+                      }`
                 }`}
                 style={{ transitionDelay: `${index * 200 + 600}ms` }}
               >
                 <div className="w-full lg:w-5/12 px-2 lg:px-0">
-                  <div className={`bg-white rounded-2xl p-6 md:p-8 shadow-lg border border-gray-100 transition-all duration-700 group ${
-                    animatedProducts.has(index)
-                      ? "shadow-2xl -translate-y-4 rotate-1 scale-105"
-                      : "hover:shadow-2xl hover:-translate-y-2 hover:rotate-1"
-                  }`}>
-                    <div className={`bg-gradient-to-r ${product.color} text-white rounded-full w-14 h-14 flex items-center justify-center mb-4 md:w-16 md:h-16 transition-all duration-500 ${
+                  <div
+                    className={`bg-white rounded-2xl p-6 md:p-8 shadow-lg border border-gray-100 transition-all duration-700 group ${
                       animatedProducts.has(index)
-                        ? "scale-110 rotate-12 animate-bounce"
-                        : "group-hover:scale-110 group-hover:rotate-12"
-                    }`}>
+                        ? "shadow-2xl -translate-y-4 rotate-1 scale-105"
+                        : "hover:shadow-2xl hover:-translate-y-2 hover:rotate-1"
+                    }`}
+                  >
+                    <div
+                      className={`bg-gradient-to-r ${
+                        product.color
+                      } text-white rounded-full w-14 h-14 flex items-center justify-center mb-4 md:w-16 md:h-16 transition-all duration-500 ${
+                        animatedProducts.has(index)
+                          ? "scale-110 rotate-12 animate-bounce"
+                          : "group-hover:scale-110 group-hover:rotate-12"
+                      }`}
+                    >
                       {product.icon}
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-bold mb-4">{product.title}</h3>
-                    <p className="text-gray-600 text-sm sm:text-base mb-6">{product.description}</p>
+                    <h3 className="text-xl sm:text-2xl font-bold mb-4">
+                      {product.title}
+                    </h3>
+                    <p className="text-gray-600 text-sm sm:text-base mb-6">
+                      {product.description}
+                    </p>
                     <ul className="space-y-3 mb-6">
                       {product.features.map((feature, i) => (
-                        <li key={i} className="flex items-center text-sm text-gray-600">
-                          <div className={`w-2 h-2 bg-gradient-to-r ${product.color} rounded-full mr-3`} />
+                        <li
+                          key={i}
+                          className="flex items-center text-sm text-gray-600"
+                        >
+                          <div
+                            className={`w-2 h-2 bg-gradient-to-r ${product.color} rounded-full mr-3`}
+                          />
                           {feature}
                         </li>
                       ))}
@@ -207,7 +241,10 @@ export default function ProductsSection() {
                   <div className="relative rounded-2xl overflow-hidden shadow-2xl border transition-all duration-700">
                     <div className="relative bg-white">
                       <img
-                        src={product.images[currentImageIndex[index] || 0] || "/placeholder.svg"}
+                        src={
+                          product.images[currentImageIndex[index] || 0] ||
+                          "/placeholder.svg"
+                        }
                         alt={product.imageLabels[currentImageIndex[index] || 0]}
                         className="w-full h-auto object-contain max-h-[300px] sm:max-h-[400px] md:max-h-[500px] transition-all duration-700"
                       />
@@ -229,7 +266,8 @@ export default function ProductsSection() {
                         {product.imageLabels[currentImageIndex[index] || 0]}
                       </div>
                       <div className="absolute top-4 right-4 bg-black/70 text-white text-xs rounded-full px-2 py-0.5">
-                        {(currentImageIndex[index] || 0) + 1} / {product.images.length}
+                        {(currentImageIndex[index] || 0) + 1} /{" "}
+                        {product.images.length}
                       </div>
                     </div>
                   </div>
@@ -240,5 +278,5 @@ export default function ProductsSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

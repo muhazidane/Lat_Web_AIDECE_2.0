@@ -1,33 +1,38 @@
-"use client"
+"use client";
+/* eslint-disable */
 
-import type React from "react"
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Mail, MapPin, Phone, Clock } from "lucide-react"
-import { useInView } from "@/hooks/use-in-view"
+import type React from "react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Mail, MapPin, Phone, Clock } from "lucide-react";
+import { useInView } from "@/hooks/use-in-view";
 
 export default function ContactSection() {
-  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
+  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     company: "",
     phone: "",
     message: "",
-  })
+  });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   const contactInfo = [
     {
       icon: <MapPin className="h-6 w-6" />,
       title: "Visit Us",
-      details: ["Ruko Victorian Blok CC06, Jalan Bintaro Utama Sektor 3A, Kel. Pondok Karya, Kec. Pondok Aren - Tangerang Selatan, Indonesia"],
+      details: [
+        "Ruko Victorian Blok CC06, Jalan Bintaro Utama Sektor 3A, Kel. Pondok Karya, Kec. Pondok Aren - Tangerang Selatan, Indonesia",
+      ],
     },
     {
       icon: <Phone className="h-6 w-6" />,
@@ -44,10 +49,14 @@ export default function ContactSection() {
       title: "Business Hours",
       details: ["Mon - Fri: 9:00 AM - 5:00 PM"],
     },
-  ]
+  ];
 
   return (
-    <section ref={ref} id="contact" className="py-20 bg-white flex justify-center">
+    <section
+      ref={ref}
+      id="contact"
+      className="py-20 bg-white flex justify-center"
+    >
       <div className="container px-4 md:px-6">
         <div
           className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-1000 ${
@@ -61,7 +70,8 @@ export default function ContactSection() {
             </span>
           </h2>
           <p className="text-gray-600 md:text-xl">
-            Ready to transform your financial operations? Let's discuss how AI.DECE can help your business grow.
+            Ready to transform your financial operations? Let's discuss how
+            AI.DECE can help your business grow.
           </p>
         </div>
 
@@ -73,10 +83,13 @@ export default function ContactSection() {
             }`}
           >
             <div>
-              <h3 className="text-2xl font-bold mb-6">Let's Start a Conversation</h3>
+              <h3 className="text-2xl font-bold mb-6">
+                Let's Start a Conversation
+              </h3>
               <p className="text-gray-600 mb-8">
-                Our team of experts is ready to help you discover how AI can revolutionize your financial processes.
-                Reach out to us through any of the channels below.
+                Our team of experts is ready to help you discover how AI can
+                revolutionize your financial processes. Reach out to us through
+                any of the channels below.
               </p>
             </div>
 
@@ -85,9 +98,14 @@ export default function ContactSection() {
                 <div
                   key={index}
                   className={`bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300 ${
-                    inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+                    inView
+                      ? "opacity-100 translate-y-0"
+                      : "opacity-0 translate-y-10"
                   }`}
-                  style={{ transitionDelay: `${index * 100 + 300}ms`, transitionDuration: "700ms" }}
+                  style={{
+                    transitionDelay: `${index * 100 + 300}ms`,
+                    transitionDuration: "700ms",
+                  }}
                 >
                   <div className="bg-gradient-to-r from-sky-500 to-violet-500 text-white rounded-full w-12 h-12 flex items-center justify-center mb-4">
                     {info.icon}
@@ -104,7 +122,9 @@ export default function ContactSection() {
 
             <div
               className={`bg-gradient-to-r from-sky-500 to-violet-500 text-white rounded-xl p-6 transition-all duration-1000 delay-700 ${
-                inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+                inView
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-10"
               }`}
             >
               <h4 className="font-semibold mb-2">Need Immediate Assistance?</h4>
@@ -132,7 +152,10 @@ export default function ContactSection() {
             <form className="space-y-6">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2">
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-medium mb-2"
+                  >
                     Full Name *
                   </label>
                   <Input
@@ -145,7 +168,10 @@ export default function ContactSection() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium mb-2">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium mb-2"
+                  >
                     Email Address *
                   </label>
                   <Input
@@ -162,7 +188,10 @@ export default function ContactSection() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="company" className="block text-sm font-medium mb-2">
+                  <label
+                    htmlFor="company"
+                    className="block text-sm font-medium mb-2"
+                  >
                     Company Name *
                   </label>
                   <Input
@@ -175,7 +204,10 @@ export default function ContactSection() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="phone" className="block text-sm font-medium mb-2">
+                  <label
+                    htmlFor="phone"
+                    className="block text-sm font-medium mb-2"
+                  >
                     Phone Number
                   </label>
                   <Input
@@ -190,7 +222,10 @@ export default function ContactSection() {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium mb-2">
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-medium mb-2"
+                >
                   Message *
                 </label>
                 <Textarea
@@ -256,5 +291,5 @@ export default function ContactSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

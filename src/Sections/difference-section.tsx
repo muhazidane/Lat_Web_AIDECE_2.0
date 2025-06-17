@@ -1,11 +1,26 @@
-"use client"
+"use client";
+/* eslint-disable */
 
-import { Shield, Zap, Users, Cog, Award, Clock, Computer, Wrench, Handshake, Server, LineChart, Cpu, Users2 } from "lucide-react"
-import { useInView } from "@/hooks/use-in-view"
-import { scrollToSection } from "@/utils/scrollToSection"
+import {
+  Shield,
+  Zap,
+  Users,
+  Cog,
+  Award,
+  Clock,
+  Computer,
+  Wrench,
+  Handshake,
+  Server,
+  LineChart,
+  Cpu,
+  Users2,
+} from "lucide-react";
+import { useInView } from "@/hooks/use-in-view";
+import { scrollToSection } from "@/utils/scrollToSection";
 
 export default function DifferenceSection() {
-  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
+  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
 
   const differences = [
     {
@@ -45,10 +60,13 @@ export default function DifferenceSection() {
         "Dynamic and accurate real-time data analysis, document processing, and chatbot/voicebot automation—all built with customizable, self-learning AI.",
     },
   ];
-  
 
   return (
-    <section ref={ref} id="difference" className="py-20 bg-black text-white flex justify-center">
+    <section
+      ref={ref}
+      id="difference"
+      className="py-20 bg-black text-white flex justify-center"
+    >
       <div className="container px-4 md:px-6">
         <div
           className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-1000 ${
@@ -62,7 +80,8 @@ export default function DifferenceSection() {
             </span>
           </h2>
           <p className="text-gray-300 md:text-xl">
-            We don't just provide AI solutions – we deliver transformative experiences that drive real business results.
+            We don't just provide AI solutions – we deliver transformative
+            experiences that drive real business results.
           </p>
         </div>
 
@@ -71,7 +90,9 @@ export default function DifferenceSection() {
             <div
               key={index}
               className={`group transition-all duration-700 ${
-                inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+                inView
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-10"
               }`}
               style={{ transitionDelay: `${index * 100 + 200}ms` }}
             >
@@ -80,7 +101,9 @@ export default function DifferenceSection() {
                   {item.icon}
                 </div>
                 <h3 className="text-xl font-bold mb-3">{item.title}</h3>
-                <p className="text-gray-300 leading-relaxed">{item.description}</p>
+                <p className="text-gray-300 leading-relaxed">
+                  {item.description}
+                </p>
               </div>
             </div>
           ))}
@@ -94,15 +117,20 @@ export default function DifferenceSection() {
           <div className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl p-8 md:p-12 border border-gray-700">
             <h3 className="text-2xl font-bold mb-4">
               Ready to Experience the{" "}
-              <span className="bg-gradient-to-r from-sky-500 to-violet-500 bg-clip-text text-transparent">AI.DECE</span>{" "}
+              <span className="bg-gradient-to-r from-sky-500 to-violet-500 bg-clip-text text-transparent">
+                AI.DECE
+              </span>{" "}
               Difference?
             </h3>
             <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-              Join us and transform your business operations with our AI solutions.
+              Join us and transform your business operations with our AI
+              solutions.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button onClick={() => scrollToSection("contact")}
-               className="bg-gradient-to-r from-sky-500 to-violet-500 hover:from-sky-600 hover:to-violet-600 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105">
+              <button
+                onClick={() => scrollToSection("contact")}
+                className="bg-gradient-to-r from-sky-500 to-violet-500 hover:from-sky-600 hover:to-violet-600 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105"
+              >
                 Schedule a Demo
               </button>
             </div>
@@ -110,5 +138,5 @@ export default function DifferenceSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }
