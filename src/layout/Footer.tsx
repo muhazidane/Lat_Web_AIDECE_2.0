@@ -29,7 +29,7 @@ export default function Footer() {
           <div className="space-y-6">
             <Link href="/" className="inline-block">
               <Image
-                src="/logo-footer.png"
+                src="/Logo-footer.png"
                 alt="AI.DECE Logo"
                 width={150}
                 height={150}
@@ -84,7 +84,7 @@ export default function Footer() {
                   onClick={() => scrollToSection("product-1", 100)}
                   className="text-gray-600 hover:text-sky-600 transition-colors duration-300 hover:translate-x-1 inline-block"
                 >
-                  AI Document Reading
+                  AI Document Mastering
                 </button>
               </li>
               <li>
@@ -92,12 +92,20 @@ export default function Footer() {
                   onClick={() => scrollToSection("product-2", 100)}
                   className="text-gray-600 hover:text-sky-600 transition-colors duration-300 hover:translate-x-1 inline-block"
                 >
-                  Grobotik Chatbot
+                  AI Document Reading
                 </button>
               </li>
               <li>
                 <button
                   onClick={() => scrollToSection("product-3", 100)}
+                  className="text-gray-600 hover:text-sky-600 transition-colors duration-300 hover:translate-x-1 inline-block"
+                >
+                  Grobotik Chatbot
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection("product-4", 100)}
                   className="text-gray-600 hover:text-sky-600 transition-colors duration-300 hover:translate-x-1 inline-block"
                 >
                   AI Voice Agent
