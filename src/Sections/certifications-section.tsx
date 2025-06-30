@@ -1,6 +1,29 @@
 "use client"
 
 import { useInView } from "@/hooks/use-in-view"
+import { useMemo } from "react"
+
+function generateStarPositions() {
+  return Array.from({ length: 35 }).map((_, i) => ({
+    left: `${i < 20 ? 30 + Math.random() * 40 : 10 + Math.random() * 80}%`,
+    top: `${i < 20 ? 25 + Math.random() * 50 : 5 + Math.random() * 90}%`,
+    delay: `${Math.random() * 4}s`,
+    duration: `${3 + Math.random() * 2}s`,
+  }))
+}
+
+function generateOrbitalPositions(count: number) {
+  return Array.from({ length: count }).map(() => ({
+    left: `${-20 + Math.random() * 140}%`,
+    top: `${-20 + Math.random() * 140}%`,
+  }))
+}
+
+function generateParticleDurations(count: number) {
+  return Array.from({ length: count }).map(() =>
+    Array.from({ length: 6 }).map(() => `${2.5 + Math.random() * 1}s`)
+  )
+}
 
 // Variation 3: Constellation Pattern Layout
 export default function CertificationsSimple3() {
@@ -44,6 +67,16 @@ export default function CertificationsSimple3() {
     },
   ]
 
+  const starData = useMemo(generateStarPositions, [])
+  const orbitalData = useMemo(
+    () => generateOrbitalPositions(institutions.length),
+    [institutions.length]
+  )
+  const particleDurations = useMemo(
+    () => generateParticleDurations(institutions.length),
+    [institutions.length]
+  )
+
   return (
     <section ref={ref} className="py-20 bg-black text-white overflow-hidden flex justify-center">
       <div className="container px-4 md:px-6">
@@ -64,18 +97,17 @@ export default function CertificationsSimple3() {
         <div className="relative h-96 md:h-[450px] lg:h-[600px] max-w-7xl mx-auto mb-16">
           {/* Background constellation effect with floating animation - more concentrated in center */}
           <div className="absolute inset-0">
-            {[...Array(35)].map((_, i) => (
+            {starData.map((star, i) => (
               <div
                 key={i}
                 className={`absolute w-1 h-1 md:w-2 md:h-2 bg-gradient-to-r from-sky-400 to-violet-400 rounded-full transition-all duration-2000 ${
                   inView ? "opacity-40 animate-float" : "opacity-0"
                 }`}
                 style={{
-                  // More stars concentrated in the center area (30-70% range)
-                  left: `${i < 20 ? 30 + Math.random() * 40 : 10 + Math.random() * 80}%`,
-                  top: `${i < 20 ? 25 + Math.random() * 50 : 5 + Math.random() * 90}%`,
-                  animationDelay: `${Math.random() * 4}s`,
-                  animationDuration: `${3 + Math.random() * 2}s`,
+                  left: star.left,
+                  top: star.top,
+                  animationDelay: star.delay,
+                  animationDuration: star.duration,
                 }}
               />
             ))}
@@ -191,7 +223,7 @@ export default function CertificationsSimple3() {
                         left: `${15 + i * 12}%`,
                         top: `${8 + i * 15}%`,
                         animationDelay: `${i * 0.4 + Number.parseInt(institution.delay) / 1000}s`,
-                        animationDuration: `${2.5 + Math.random() * 1}s`,
+                        animationDuration: particleDurations[index][i],
                       }}
                     />
                   ))}
@@ -203,8 +235,8 @@ export default function CertificationsSimple3() {
                     inView ? "opacity-40 animate-spin-slow" : "opacity-0"
                   }`}
                   style={{
-                    left: `${-20 + Math.random() * 140}%`,
-                    top: `${-20 + Math.random() * 140}%`,
+                    left: orbitalData[index].left,
+                    top: orbitalData[index].top,
                     animationDelay: `${Number.parseInt(institution.delay) / 1000}s`,
                   }}
                 />
