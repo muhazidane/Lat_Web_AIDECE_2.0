@@ -1,29 +1,6 @@
 "use client"
 
 import { useInView } from "@/hooks/use-in-view"
-import { useMemo } from "react"
-
-function generateStarPositions() {
-  return Array.from({ length: 35 }).map((_, i) => ({
-    left: `${i < 20 ? 30 + Math.random() * 40 : 10 + Math.random() * 80}%`,
-    top: `${i < 20 ? 25 + Math.random() * 50 : 5 + Math.random() * 90}%`,
-    delay: `${Math.random() * 4}s`,
-    duration: `${3 + Math.random() * 2}s`,
-  }))
-}
-
-function generateOrbitalPositions(count: number) {
-  return Array.from({ length: count }).map(() => ({
-    left: `${-20 + Math.random() * 140}%`,
-    top: `${-20 + Math.random() * 140}%`,
-  }))
-}
-
-function generateParticleDurations(count: number) {
-  return Array.from({ length: count }).map(() =>
-    Array.from({ length: 6 }).map(() => `${2.5 + Math.random() * 1}s`)
-  )
-}
 
 // Variation 3: Constellation Pattern Layout
 export default function CertificationsSimple3() {
@@ -33,49 +10,39 @@ export default function CertificationsSimple3() {
     {
       name: "AI Labs",
       logo: "/certifications/aiLabs-certifications.png",
-      position: "top-6 left-12 md:top-8 md:left-20 lg:top-12 lg:left-28",
+      position: "top-4 left-4 md:top-8 md:left-20 lg:top-12 lg:left-28",
       delay: "0ms",
-      rotation: "rotate-6",
+      rotation: "md:rotate-6",
     },
     {
       name: "BNSP Indonesia",
       logo: "/certifications/bnsp-certifications.png",
-      position: "top-8 right-8 md:top-12 md:right-16 lg:top-16 lg:right-24",
+      position: "top-4 right-4 md:top-12 md:right-16 lg:top-16 lg:right-24",
       delay: "200ms",
-      rotation: "-rotate-12",
+      rotation: "md:-rotate-12",
     },
     {
       name: "C++ Institute",
       logo: "/certifications/c++-certifications.png",
-      position: "top-20 left-1/2 transform -translate-x-1/2 md:top-24 md:left-1/2 lg:top-28 lg:left-1/2",
+      position: "top-24 left-1/2 transform -translate-x-1/2 md:top-24 md:left-1/2 lg:top-28 lg:left-1/2",
       delay: "400ms",
-      rotation: "rotate-3",
+      rotation: "md:rotate-3",
     },
     {
       name: "Python Institute",
       logo: "/certifications/pythonInstitute-certifications.png",
-      position: "bottom-20 right-12 md:bottom-24 md:right-20 lg:bottom-28 lg:right-28",
+      position: "bottom-4 right-4 md:bottom-24 md:right-20 lg:bottom-28 lg:right-28",
       delay: "600ms",
-      rotation: "-rotate-8",
+      rotation: "md:-rotate-8",
     },
     {
       name: "Suzhou University",
       logo: "/certifications/suzhou-certifications.webp",
-      position: "bottom-16 left-8 md:bottom-20 md:left-16 lg:bottom-24 lg:left-24",
+      position: "bottom-4 left-4 md:bottom-20 md:left-16 lg:bottom-24 lg:left-24",
       delay: "800ms",
-      rotation: "rotate-4",
+      rotation: "md:rotate-4",
     },
   ]
-
-  const starData = useMemo(generateStarPositions, [])
-  const orbitalData = useMemo(
-    () => generateOrbitalPositions(institutions.length),
-    [institutions.length]
-  )
-  const particleDurations = useMemo(
-    () => generateParticleDurations(institutions.length),
-    [institutions.length]
-  )
 
   return (
     <section ref={ref} className="py-20 bg-black text-white overflow-hidden flex justify-center">
@@ -94,20 +61,21 @@ export default function CertificationsSimple3() {
         </div>
 
         {/* Constellation Pattern - Better balanced layout */}
-        <div className="relative h-96 md:h-[450px] lg:h-[600px] max-w-7xl mx-auto mb-16">
+        <div className="relative h-64 md:h-[450px] lg:h-[600px] max-w-7xl mx-auto mb-16">
           {/* Background constellation effect with floating animation - more concentrated in center */}
           <div className="absolute inset-0">
-            {starData.map((star, i) => (
+            {[...Array(35)].map((_, i) => (
               <div
                 key={i}
                 className={`absolute w-1 h-1 md:w-2 md:h-2 bg-gradient-to-r from-sky-400 to-violet-400 rounded-full transition-all duration-2000 ${
                   inView ? "opacity-40 animate-float" : "opacity-0"
                 }`}
                 style={{
-                  left: star.left,
-                  top: star.top,
-                  animationDelay: star.delay,
-                  animationDuration: star.duration,
+                  // More stars concentrated in the center area (30-70% range)
+                  left: `${i < 20 ? 30 + Math.random() * 40 : 10 + Math.random() * 80}%`,
+                  top: `${i < 20 ? 25 + Math.random() * 50 : 5 + Math.random() * 90}%`,
+                  animationDelay: `${Math.random() * 4}s`,
+                  animationDuration: `${3 + Math.random() * 2}s`,
                 }}
               />
             ))}
@@ -191,11 +159,11 @@ export default function CertificationsSimple3() {
                 <div className="absolute inset-0 bg-gradient-to-r from-sky-500 to-violet-500 rounded-xl blur-xl opacity-0 group-hover:opacity-50 transition-opacity duration-500" />
 
                 {/* Logo container - 150% bigger */}
-                <div className="relative bg-white rounded-xl p-4 md:p-6 lg:p-8 shadow-2xl border border-gray-800 hover:border-sky-500 transition-all duration-500 group-hover:scale-110 group-hover:-translate-y-3 group-hover:rotate-2">
+                <div className="relative bg-white rounded-xl p-2 md:p-6 lg:p-8 shadow-2xl border border-gray-800 hover:border-sky-500 transition-all duration-500 group-hover:scale-110 group-hover:-translate-y-3 group-hover:rotate-2">
                   <img
                     src={institution.logo || "/placeholder.svg"}
                     alt={institution.name}
-                    className="w-36 h-24 md:w-48 md:h-30 lg:w-60 lg:h-36 object-contain group-hover:brightness-110 transition-all duration-300"
+                    className="w-[20vw] h-20 md:w-48 md:h-30 lg:w-60 lg:h-36 object-contain group-hover:brightness-110 transition-all duration-300"
                   />
                 </div>
 
@@ -223,7 +191,7 @@ export default function CertificationsSimple3() {
                         left: `${15 + i * 12}%`,
                         top: `${8 + i * 15}%`,
                         animationDelay: `${i * 0.4 + Number.parseInt(institution.delay) / 1000}s`,
-                        animationDuration: particleDurations[index][i],
+                        animationDuration: `${2.5 + Math.random() * 1}s`,
                       }}
                     />
                   ))}
@@ -235,8 +203,8 @@ export default function CertificationsSimple3() {
                     inView ? "opacity-40 animate-spin-slow" : "opacity-0"
                   }`}
                   style={{
-                    left: orbitalData[index].left,
-                    top: orbitalData[index].top,
+                    left: `${-20 + Math.random() * 140}%`,
+                    top: `${-20 + Math.random() * 140}%`,
                     animationDelay: `${Number.parseInt(institution.delay) / 1000}s`,
                   }}
                 />
