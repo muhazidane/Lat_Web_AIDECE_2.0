@@ -1,10 +1,17 @@
 "use client"
 
 import { useInView } from "@/hooks/use-in-view"
+import { useEffect, useState } from "react"
 
 // Variation 3: Constellation Pattern Layout
 export default function CertificationsSimple3() {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
+  const [isClient, setIsClient] = useState(false)
+  
+  // Fix hydration by ensuring client-side rendering
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
 
   const institutions = [
     {
@@ -23,7 +30,7 @@ export default function CertificationsSimple3() {
     },
     {
       name: "C++ Institute",
-      logo: "/certifications/c++-certifications.png",
+      logo: "/certifications/cpp-certifications.png",
       position: "top-24 left-1/2 transform -translate-x-1/2 lg:top-24 md:left-1/2 xl:top-28 xl:left-1/2",
       delay: "400ms",
       rotation: "lg:rotate-3",
@@ -44,6 +51,77 @@ export default function CertificationsSimple3() {
     },
   ]
 
+  // Pre-defined positions to avoid hydration mismatch
+  const starPositions = [
+    { left: '15%', top: '20%' },
+    { left: '25%', top: '35%' },
+    { left: '35%', top: '15%' },
+    { left: '45%', top: '40%' },
+    { left: '55%', top: '25%' },
+    { left: '65%', top: '45%' },
+    { left: '75%', top: '30%' },
+    { left: '85%', top: '20%' },
+    { left: '20%', top: '55%' },
+    { left: '30%', top: '70%' },
+    { left: '40%', top: '60%' },
+    { left: '50%', top: '75%' },
+    { left: '60%', top: '65%' },
+    { left: '70%', top: '80%' },
+    { left: '80%', top: '70%' },
+    { left: '90%', top: '60%' },
+    { left: '10%', top: '80%' },
+    { left: '12%', top: '40%' },
+    { left: '88%', top: '85%' },
+    { left: '22%', top: '10%' },
+    { left: '33%', top: '85%' },
+    { left: '44%', top: '5%' },
+    { left: '56%', top: '90%' },
+    { left: '67%', top: '10%' },
+    { left: '78%', top: '95%' },
+    { left: '89%', top: '15%' },
+    { left: '11%', top: '65%' },
+    { left: '23%', top: '75%' },
+    { left: '34%', top: '25%' },
+    { left: '45%', top: '85%' },
+    { left: '56%', top: '35%' },
+    { left: '67%', top: '95%' },
+    { left: '78%', top: '45%' },
+    { left: '89%', top: '55%' },
+    { left: '95%', top: '25%' },
+  ]
+
+  const floatingParticlePositions = [
+    { left: '15%', top: '8%' },
+    { left: '27%', top: '23%' },
+    { left: '39%', top: '38%' },
+    { left: '51%', top: '53%' },
+    { left: '63%', top: '68%' },
+    { left: '75%', top: '83%' },
+  ]
+
+  if (!isClient) {
+    return (
+      <section ref={ref} className="py-20 bg-black text-white overflow-hidden flex justify-center">
+        <div className="container px-4 md:px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-4">
+              Our{" "}
+              <span className="bg-gradient-to-r from-sky-500 to-violet-500 bg-clip-text text-transparent">
+                Certifications
+              </span>
+            </h2>
+          </div>
+          <div className="relative h-64 md:h-[450px] lg:h-[600px] max-w-7xl mx-auto mb-16">
+            {/* Static placeholder content */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="text-gray-400">Loading certifications...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section ref={ref} className="py-20 bg-black text-white overflow-hidden flex justify-center">
       <div className="container px-4 md:px-6">
@@ -62,20 +140,19 @@ export default function CertificationsSimple3() {
 
         {/* Constellation Pattern - Better balanced layout */}
         <div className="relative h-64 md:h-[450px] lg:h-[600px] max-w-7xl mx-auto mb-16">
-          {/* Background constellation effect with floating animation - more concentrated in center */}
+          {/* Background constellation effect with floating animation */}
           <div className="absolute inset-0">
-            {[...Array(35)].map((_, i) => (
+            {starPositions.map((pos, i) => (
               <div
                 key={i}
                 className={`absolute w-1 h-1 md:w-2 md:h-2 bg-gradient-to-r from-sky-400 to-violet-400 rounded-full transition-all duration-2000 ${
                   inView ? "opacity-40 animate-float" : "opacity-0"
                 }`}
                 style={{
-                  // More stars concentrated in the center area (30-70% range)
-                  left: `${i < 20 ? 30 + Math.random() * 40 : 10 + Math.random() * 80}%`,
-                  top: `${i < 20 ? 25 + Math.random() * 50 : 5 + Math.random() * 90}%`,
-                  animationDelay: `${Math.random() * 4}s`,
-                  animationDuration: `${3 + Math.random() * 2}s`,
+                  left: pos.left,
+                  top: pos.top,
+                  animationDelay: `${i * 0.1}s`,
+                  animationDuration: `${3 + (i % 3)}s`,
                 }}
               />
             ))}
@@ -94,7 +171,7 @@ export default function CertificationsSimple3() {
               </radialGradient>
             </defs>
 
-            {/* Central web of connections - adjusted for better balance */}
+            {/* Central web of connections */}
             <path
               d="M 350 250 L 180 120 M 350 250 L 520 140 M 350 250 L 350 100 M 350 250 L 520 350 M 350 250 L 140 320"
               stroke="url(#lineGradient)"
@@ -126,7 +203,7 @@ export default function CertificationsSimple3() {
               strokeDasharray="6,8"
             />
 
-            {/* Connecting arcs between logos - adjusted for new positions */}
+            {/* Connecting arcs between logos */}
             <path
               d="M 180 120 Q 350 180 520 140"
               stroke="url(#lineGradient)"
@@ -145,7 +222,7 @@ export default function CertificationsSimple3() {
             />
           </svg>
 
-          {/* Institution logos - 150% bigger with better symmetrical balance */}
+          {/* Institution logos */}
           {institutions.map((institution, index) => (
             <div
               key={index}
@@ -155,15 +232,15 @@ export default function CertificationsSimple3() {
               style={{ transitionDelay: institution.delay }}
             >
               <div className="relative group">
-                {/* Enhanced glow effect - bigger for larger logos */}
+                {/* Enhanced glow effect */}
                 <div className="absolute inset-0 bg-gradient-to-r from-sky-500 to-violet-500 rounded-xl blur-xl opacity-0 group-hover:opacity-50 transition-opacity duration-500" />
 
-                {/* Logo container - 150% bigger */}
-                <div className="relative bg-white rounded-xl p-2 md:p-6 lg:p-8 shadow-2xl border border-gray-800 hover:border-sky-500 transition-all duration-500 group-hover:scale-110 group-hover:-translate-y-3 group-hover:rotate-2">
+                {/* Logo container */}
+                <div className="relative bg-white rounded-xl p-2 md:p-6 lg:p-8 shadow-2xl border border-gray-800 hover:border-sky-500 transition-all duration-500 group-hover:scale-110 group-hover:-translate-y-3">
                   <img
                     src={institution.logo || "/placeholder.svg"}
                     alt={institution.name}
-                    className="w-[20vw] h-20 md:w-48 md:h-30 lg:w-60 lg:h-36 object-contain group-hover:brightness-110 transition-all duration-300"
+                    className="w-28 h-16 md:w-36 md:h-24 lg:w-52 lg:h-32 object-contain group-hover:brightness-110 transition-all duration-300"
                   />
                 </div>
 
@@ -175,91 +252,103 @@ export default function CertificationsSimple3() {
                   style={{
                     height: `${30 + index * 10}px`,
                     transform: `translateX(-50%) rotate(${index % 2 === 0 ? 15 : -15}deg)`,
-                    transitionDelay: `${Number.parseInt(institution.delay) + 500}ms`,
+                    transitionDelay: `${parseInt(institution.delay) + 500}ms`,
                   }}
                 />
 
-                {/* Floating particles around logos - adjusted for bigger logos */}
+                {/* Floating particles around logos */}
                 <div className="absolute inset-0 pointer-events-none">
-                  {[...Array(6)].map((_, i) => (
+                  {floatingParticlePositions.map((pos, i) => (
                     <div
                       key={i}
                       className={`absolute w-1.5 h-1.5 bg-sky-400 rounded-full transition-all duration-1000 ${
                         inView ? "opacity-60 animate-float" : "opacity-0"
                       }`}
                       style={{
-                        left: `${15 + i * 12}%`,
-                        top: `${8 + i * 15}%`,
-                        animationDelay: `${i * 0.4 + Number.parseInt(institution.delay) / 1000}s`,
-                        animationDuration: `${2.5 + Math.random() * 1}s`,
+                        left: pos.left,
+                        top: pos.top,
+                        animationDelay: `${i * 0.4 + parseInt(institution.delay) / 1000}s`,
+                        animationDuration: `${2.5 + (i % 2)}s`,
                       }}
                     />
                   ))}
                 </div>
 
-                {/* Orbital elements around each logo - bigger */}
-                <div
-                  className={`absolute w-3 h-3 bg-violet-400 rounded-full transition-all duration-1000 ${
-                    inView ? "opacity-40 animate-spin-slow" : "opacity-0"
-                  }`}
-                  style={{
-                    left: `${-20 + Math.random() * 140}%`,
-                    top: `${-20 + Math.random() * 140}%`,
-                    animationDelay: `${Number.parseInt(institution.delay) / 1000}s`,
-                  }}
-                />
-              </div>
+                {/* Orbital elements around each logo */}
+                <div className="hidden md:block">
+                  <div
+                    className={`absolute w-3 h-3 bg-violet-400 rounded-full transition-all duration-1000 ${
+                      inView ? "opacity-40 animate-spin-slow" : "opacity-0"
+                    }`}
+                    style={{
+                      left: `${20 + (index * 15) % 60}%`,
+                      top: `${10 + (index * 20) % 70}%`,
+                      animationDelay: `${parseInt(institution.delay) / 1000}s`,
+                    }}
+                  />
+                </div>
+                </div>
             </div>
           ))}
 
-          {/* Central focal point cluster - adjusted for larger container */}
-          <div
-            className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-5 h-5 md:w-6 md:h-6 bg-gradient-to-r from-sky-500 to-violet-500 rounded-full transition-all duration-1000 delay-1000 ${
-              inView ? "opacity-100 scale-100 animate-pulse" : "opacity-0 scale-0"
-            }`}
-          />
 
-          {/* Additional center elements for density */}
-          <div
-            className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 translate-x-5 translate-y-4 w-4 h-4 bg-gradient-to-r from-violet-500 to-sky-500 rounded-full transition-all duration-1000 delay-1200 ${
-              inView ? "opacity-70 scale-100 animate-pulse" : "opacity-0 scale-0"
-            }`}
-          />
-          <div
-            className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 -translate-x-4 -translate-y-5 w-3 h-3 bg-gradient-to-r from-sky-400 to-violet-400 rounded-full transition-all duration-1000 delay-1400 ${
-              inView ? "opacity-60 scale-100 animate-pulse" : "opacity-0 scale-0"
-            }`}
-          />
-          <div
-            className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 translate-x-3 -translate-y-6 w-3 h-3 bg-gradient-to-r from-violet-400 to-sky-400 rounded-full transition-all duration-1000 delay-1600 ${
-              inView ? "opacity-50 scale-100 animate-pulse" : "opacity-0 scale-0"
-            }`}
-          />
+          <div className="hidden md:block">
 
-          {/* Concentric orbital rings centered - adjusted for larger container */}
-          <div
-            className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 md:w-48 md:h-48 lg:w-56 lg:h-56 border border-sky-500/20 rounded-full transition-all duration-2000 delay-1200 ${
-              inView ? "opacity-100 scale-100 animate-spin-slow" : "opacity-0 scale-50"
-            }`}
-          />
-          <div
-            className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 border border-violet-500/15 rounded-full transition-all duration-3000 delay-1400 ${
-              inView ? "opacity-100 scale-100 animate-spin-reverse" : "opacity-0 scale-50"
-            }`}
-          />
-          <div
-            className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-72 h-72 md:w-96 md:h-96 lg:w-[28rem] lg:h-[28rem] border border-sky-500/10 rounded-full transition-all duration-4000 delay-1600 ${
-              inView ? "opacity-100 scale-100 animate-spin-slow" : "opacity-0 scale-50"
-            }`}
-          />
+              {/* Central focal point cluster */}
+              <div
+                className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-5 h-5 md:w-6 md:h-6 bg-gradient-to-r from-sky-500 to-violet-500 rounded-full transition-all duration-1000 delay-1000 ${
+                  inView ? "opacity-100 scale-100 animate-pulse" : "opacity-0 scale-0"
+                }`}
+              />
 
-          {/* Central energy burst effect - bigger */}
-          <div
-            className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-20 h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 bg-gradient-radial from-sky-500/20 via-violet-500/10 to-transparent rounded-full transition-all duration-2000 delay-1800 ${
-              inView ? "opacity-100 scale-100 animate-pulse" : "opacity-0 scale-0"
-            }`}
-          />
-        </div>
+              {/* Additional center elements for density */}
+              <div
+                className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 translate-x-5 translate-y-4 w-4 h-4 bg-gradient-to-r from-violet-500 to-sky-500 rounded-full transition-all duration-1000 delay-1200 ${
+                  inView ? "opacity-70 scale-100 animate-pulse" : "opacity-0 scale-0"
+                }`}
+              />
+              <div
+                className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 -translate-x-4 -translate-y-5 w-3 h-3 bg-gradient-to-r from-sky-400 to-violet-400 rounded-full transition-all duration-1000 delay-1400 ${
+                  inView ? "opacity-60 scale-100 animate-pulse" : "opacity-0 scale-0"
+                }`}
+              />
+              <div
+                className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 translate-x-3 -translate-y-6 w-3 h-3 bg-gradient-to-r from-violet-400 to-sky-400 rounded-full transition-all duration-1000 delay-1600 ${
+                  inView ? "opacity-50 scale-100 animate-pulse" : "opacity-0 scale-0"
+                }`}
+              />
+
+              {/* Concentric orbital rings centered */}
+              <div
+                className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 md:w-48 md:h-48 lg:w-56 lg:h-56 border border-sky-500/20 rounded-full transition-all duration-2000 delay-1200 ${
+                  inView ? "opacity-100 scale-100 animate-spin" : "opacity-0 scale-50"
+                }`}
+                style={{ animationDuration: '25s' }}
+              />
+              <div
+                className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 border border-violet-500/15 rounded-full transition-all duration-3000 delay-1400 ${
+                  inView ? "opacity-100 scale-100 animate-spin" : "opacity-0 scale-50"
+                }`}
+                style={{ animationDuration: '35s', animationDirection: 'reverse' }}
+              />
+              <div
+                className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-72 h-72 md:w-96 md:h-96 border border-sky-500/10 rounded-full transition-all duration-4000 delay-1600 ${
+                  inView ? "opacity-100 scale-100 animate-spin" : "opacity-0 scale-50"
+                }`}
+                style={{ animationDuration: '45s' }}
+              />
+
+              {/* Central energy burst effect */}
+              <div
+                className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-20 h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 rounded-full transition-all duration-2000 delay-1800 ${
+                  inView ? "opacity-100 scale-100 animate-pulse" : "opacity-0 scale-0"
+                }`}
+                style={{
+                  background: 'radial-gradient(circle, rgba(14, 165, 233, 0.2) 0%, rgba(139, 92, 246, 0.1) 50%, transparent 100%)'
+                }}
+              />
+            </div>
+          </div>
 
         {/* Description Paragraph */}
         <div
@@ -291,6 +380,7 @@ export default function CertificationsSimple3() {
         </div>
       </div>
 
+      {/* Add CSS for custom animations */}
       <style jsx>{`
         @keyframes float {
           0%, 100% {
@@ -307,38 +397,12 @@ export default function CertificationsSimple3() {
           }
         }
 
-        @keyframes spin-slow {
-          from {
-            transform: translate(-50%, -50%) rotate(0deg);
-          }
-          to {
-            transform: translate(-50%, -50%) rotate(360deg);
-          }
-        }
-
-        @keyframes spin-reverse {
-          from {
-            transform: translate(-50%, -50%) rotate(360deg);
-          }
-          to {
-            transform: translate(-50%, -50%) rotate(0deg);
-          }
-        }
-
         .animate-float {
           animation: float infinite ease-in-out;
         }
 
         .animate-spin-slow {
-          animation: spin-slow 25s linear infinite;
-        }
-
-        .animate-spin-reverse {
-          animation: spin-reverse 35s linear infinite;
-        }
-
-        .bg-gradient-radial {
-          background: radial-gradient(circle, var(--tw-gradient-stops));
+          animation: spin 25s linear infinite;
         }
       `}</style>
     </section>
