@@ -1,7 +1,8 @@
 # ========================
-# 🔨 Stage 1: Build Stage
+# dY"" Stage 1: Build Stage
 # ========================
-FROM node:18-alpine AS builder
+ARG NODE_VERSION=25.0.0
+FROM node:${NODE_VERSION}-alpine AS builder
 
 # Set work directory
 WORKDIR /app
@@ -19,9 +20,9 @@ COPY . .
 RUN npm run build
 
 # ============================
-# 🚀 Stage 2: Production Image
+# dYs? Stage 2: Production Image
 # ============================
-FROM node:18-alpine AS runner
+FROM node:${NODE_VERSION}-alpine AS runner
 
 # Set environment to production
 ENV NODE_ENV=production
