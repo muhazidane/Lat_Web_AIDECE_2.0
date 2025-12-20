@@ -1,30 +1,12 @@
 "use client";
 /* eslint-disable */
 
-import type React from "react";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Mail, MapPin, Phone, Clock } from "lucide-react";
 import { useInView } from "@/hooks/use-in-view";
 
 export default function ContactSection() {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    phone: "",
-    message: "",
-  });
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
 
   const contactInfo = [
     {
@@ -75,8 +57,7 @@ export default function ContactSection() {
           </p>
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-2">
-          {/* Contact Information */}
+        <div className="max-w-5xl mx-auto">
           <div
             className={`space-y-8 transition-all duration-1000 delay-200 ${
               inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
@@ -140,153 +121,6 @@ export default function ContactSection() {
                 </Button>
               </a>
             </div>
-          </div>
-
-          {/* Contact Form */}
-          <div
-            className={`bg-white rounded-xl p-8 shadow-lg border border-gray-100 transition-all duration-1000 delay-400 ${
-              inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
-            }`}
-          >
-            <h3 className="text-2xl font-bold mb-6">Send Us a Message</h3>
-            <form className="space-y-6">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-medium mb-2"
-                  >
-                    Full Name *
-                  </label>
-                  <Input
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    placeholder="Ivan Sitanaya"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium mb-2"
-                  >
-                    Email Address *
-                  </label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    placeholder="ivan@gmail.com"
-                  />
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="company"
-                    className="block text-sm font-medium mb-2"
-                  >
-                    Company Name *
-                  </label>
-                  <Input
-                    id="company"
-                    name="company"
-                    value={formData.company}
-                    onChange={handleChange}
-                    required
-                    placeholder="Your Company"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="phone"
-                    className="block text-sm font-medium mb-2"
-                  >
-                    Phone Number
-                  </label>
-                  <Input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="+62 812 3456 7890"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium mb-2"
-                >
-                  Message *
-                </label>
-                <Textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  placeholder="Tell us about your needs and how we can help..."
-                  rows={5}
-                />
-              </div>
-
-              <Button
-                type="button"
-                onClick={() => {
-                  const { name, email, company, message, phone } = formData;
-
-                  if (!name || !email || !company || !message) {
-                    alert("Mohon lengkapi semua bidang yang wajib diisi.");
-                    return;
-                  }
-
-                  if (phone && !/^\+?[0-9\s-]+$/.test(phone)) {
-                    alert("Nomor telepon tidak valid.");
-                    return;
-                  }
-
-                  if (!/\S+@\S+\.\S+/.test(email)) {
-                    alert("Alamat email tidak valid.");
-                    return;
-                  }
-
-                  if (message.length < 10) {
-                    alert("Pesan harus berisi minimal 10 karakter.");
-                    return;
-                  }
-
-                  const finalPhone = phone || "Not provided";
-
-                  const subject = encodeURIComponent("Request for Demo");
-                  const body = encodeURIComponent(
-                    `Hi AI.DECE Team,\n\nI would like to request a demo. Here are some details:\n- Name: ${name}\n- Email: ${email}\n- Company: ${company}\n- Phone: ${finalPhone}\n- Message: ${message}\n\nThank you.`
-                  );
-
-                  window.location.href = `mailto:admin@aidece.com?subject=${subject}&body=${body}`;
-
-                  // Kosongkan form setelah kirim
-                  setFormData({
-                    name: "",
-                    email: "",
-                    company: "",
-                    phone: "",
-                    message: "",
-                  });
-                }}
-                className="w-full h-12 bg-gradient-to-r from-sky-500 to-violet-500 hover:from-sky-600 hover:to-violet-600 text-white py-3 hover:scale-[1.02] transition-transform duration-300"
-              >
-                Send Message
-              </Button>
-            </form>
           </div>
         </div>
       </div>

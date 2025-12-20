@@ -149,7 +149,7 @@ export default function Footer() {
                   onClick={() => scrollToSection("contact")}
                   className="text-gray-600 hover:text-sky-600 transition-colors duration-300 hover:translate-x-1 inline-block"
                 >
-                  Contact
+                  Contact Us
                 </button>
               </li>
             </ul>
@@ -212,14 +212,44 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Back to top button */}
-      <button
-        onClick={scrollToTop}
-        className="fixed bottom-6 right-6 bg-gradient-to-r from-sky-500 to-violet-500 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 z-50"
-        aria-label="Back to top"
-      >
-        <ArrowUp size={20} />
-      </button>
+      {/* Floating action buttons */}
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-4">
+        <button
+          onClick={scrollToTop}
+          className="bg-gradient-to-r from-sky-500 to-violet-500 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
+          aria-label="Back to top"
+        >
+          <ArrowUp size={20} />
+        </button>
+
+        <a
+          href="https://wa.me/6282238366883"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-[#25D366] text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
+          aria-label="Chat on WhatsApp"
+        >
+          <svg
+            viewBox="0 0 32 32"
+            className="h-5 w-5"
+            role="img"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M19.11 17.17c-.31-.15-1.83-.9-2.12-1s-.5-.15-.71.15-.81 1-1 1.2-.37.23-.68.08a8.65 8.65 0 0 1-2.55-1.57 9.6 9.6 0 0 1-1.78-2.21c-.19-.32 0-.49.14-.64s.32-.37.48-.55.31-.31.46-.52a.59.59 0 0 0 0-.57c-.08-.15-.71-1.7-1-2.33s-.54-.53-.71-.54h-.61a1.2 1.2 0 0 0-.87.41A3.65 3.65 0 0 0 7 12.64a6.37 6.37 0 0 0 1.32 3.34 14.6 14.6 0 0 0 5.68 5.05 6.44 6.44 0 0 0 3.07.98 3.7 3.7 0 0 0 2.44-1.1 3 3 0 0 0 .85-2.12c0-.35-.11-.54-.25-.61zM16.03 4a12 12 0 0 0-10.22 18.42L4 28l5.72-1.81A12 12 0 1 0 16.03 4zm0 22a10 10 0 0 1-5.09-1.38l-.37-.22-3.39 1.07 1.1-3.29-.24-.38A10 10 0 1 1 26.03 16a10 10 0 0 1-10 10z"
+            />
+          </svg>
+        </a>
+
+        <a
+          href="mailto:admin@aidece.com"
+          className="bg-sky-600 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
+          aria-label="Send email"
+        >
+          <Mail size={20} />
+        </a>
+      </div>
     </footer>
   );
 }

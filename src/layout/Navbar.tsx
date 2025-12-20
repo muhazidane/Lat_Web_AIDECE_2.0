@@ -1,75 +1,85 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Menu, X } from "lucide-react"
-import Image from "next/image"
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
+import Image from "next/image";
 
 export default function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [activeSection, setActiveSection] = useState("hero")
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("hero");
 
   const smoothScrollTo = (element: HTMLElement, duration: number = 500) => {
-    const targetPosition = element.getBoundingClientRect().top + window.pageYOffset
-    const startPosition = window.pageYOffset
-    const distance = targetPosition - startPosition
-    let startTime: number | null = null
+    const targetPosition =
+      element.getBoundingClientRect().top + window.pageYOffset;
+    const startPosition = window.pageYOffset;
+    const distance = targetPosition - startPosition;
+    let startTime: number | null = null;
 
-    const easeInOutQuad = (time: number, start: number, change: number, duration: number) => {
-      time /= duration / 2
-      if (time < 1) return (change / 2) * time * time + start
-      time--
-      return (-change / 2) * (time * (time - 2) - 1) + start
-    }
+    const easeInOutQuad = (
+      time: number,
+      start: number,
+      change: number,
+      duration: number
+    ) => {
+      time /= duration / 2;
+      if (time < 1) return (change / 2) * time * time + start;
+      time--;
+      return (-change / 2) * (time * (time - 2) - 1) + start;
+    };
 
     const animation = (currentTime: number) => {
-      if (startTime === null) startTime = currentTime
-      const timeElapsed = currentTime - startTime
-      const run = easeInOutQuad(timeElapsed, startPosition, distance, duration)
-      window.scrollTo(0, run)
-      if (timeElapsed < duration) requestAnimationFrame(animation)
-    }
+      if (startTime === null) startTime = currentTime;
+      const timeElapsed = currentTime - startTime;
+      const run = easeInOutQuad(timeElapsed, startPosition, distance, duration);
+      window.scrollTo(0, run);
+      if (timeElapsed < duration) requestAnimationFrame(animation);
+    };
 
-    requestAnimationFrame(animation)
-  }
+    requestAnimationFrame(animation);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
+      setScrolled(window.scrollY > 20);
 
-      const sections = ["about", "products", "difference", "contact"]
-      let currentSection = "hero"
+      const sections = ["about", "products", "difference", "contact"];
+      let currentSection = "hero";
 
       for (const section of sections) {
-        const element = document.getElementById(section)
+        const element = document.getElementById(section);
         if (element) {
-          const rect = element.getBoundingClientRect()
+          const rect = element.getBoundingClientRect();
           if (rect.top <= 200) {
-            currentSection = section
+            currentSection = section;
           }
         }
       }
 
-      setActiveSection(currentSection)
-    }
+      setActiveSection(currentSection);
+    };
 
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
-    setIsMenuOpen(false)
-    const element = document.getElementById(sectionId)
+    setIsMenuOpen(false);
+    const element = document.getElementById(sectionId);
     if (element) {
-      smoothScrollTo(element, 1000)
+      smoothScrollTo(element, 1000);
     }
-  }
+  };
 
   return (
     <>
-      <header className={`sticky top-0 z-50 w-full transition-all duration-300 overflow-hidden ${scrolled ? "bg-white backdrop-blur-md shadow-md" : "bg-white"}`}>
+      <header
+        className={`sticky top-0 z-50 w-full transition-all duration-300 overflow-hidden ${
+          scrolled ? "bg-white backdrop-blur-md shadow-md" : "bg-white"
+        }`}
+      >
         <div className="container flex h-20 items-center justify-between px-4 md:px-6 mx-auto">
           <div className="flex items-center gap-2 w-fit">
             <Link href="/" className="flex items-center w-fit">
@@ -86,13 +96,15 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
             {["about", "products", "difference", "contact"].map((id, index) => {
-              const labels = ["About", "Products", "Why Choose Us", "Contact"]
+              const labels = ["About", "Products", "Why Choose Us", "Contact"];
               return (
                 <button
                   key={id}
                   onClick={() => scrollToSection(id)}
                   className={`text-sm font-medium transition-all duration-300 relative px-2 py-1 ${
-                    activeSection === id ? "text-sky-600" : "text-gray-700 hover:text-sky-600"
+                    activeSection === id
+                      ? "text-sky-600"
+                      : "text-gray-700 hover:text-sky-600"
                   }`}
                 >
                   {labels[index]}
@@ -100,7 +112,7 @@ export default function Navbar() {
                     <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-sky-500 to-violet-500 rounded-full" />
                   )}
                 </button>
-              )
+              );
             })}
           </nav>
 
@@ -130,13 +142,16 @@ export default function Navbar() {
       {isMenuOpen && (
         <div className="fixed top-0 left-0 w-full h-full bg-white/95 backdrop-blur-lg z-[999] overflow-y-auto md:hidden">
           <div className="flex justify-end p-4">
-            <button onClick={() => setIsMenuOpen(false)} className="p-2 rounded-full hover:bg-gray-200">
+            <button
+              onClick={() => setIsMenuOpen(false)}
+              className="p-2 rounded-full hover:bg-gray-200"
+            >
               <X size={24} />
             </button>
           </div>
           <div className="flex flex-col items-center justify-center px-4 space-y-8 pb-20">
             {["about", "products", "difference", "contact"].map((id, index) => {
-              const labels = ["About", "Products", "Why Choose Us", "Contact"]
+              const labels = ["About", "Products", "Why Choose Us", "Contact"];
               return (
                 <button
                   key={id}
@@ -145,7 +160,7 @@ export default function Navbar() {
                 >
                   {labels[index]}
                 </button>
-              )
+              );
             })}
             <div className="flex flex-col gap-4 mt-8 w-full max-w-xs">
               <Button
@@ -160,5 +175,5 @@ export default function Navbar() {
         </div>
       )}
     </>
-  )
+  );
 }
