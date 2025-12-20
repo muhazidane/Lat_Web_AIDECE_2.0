@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: "AI.DECE",
   description: "Grow Your Business with AI Solutions",
   icons: {
-    icon: "/favicon.png",
+    icon: "/only-logo.png",
   },
 };
 
@@ -29,20 +29,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <>
-      <head>
-        <title>AI.DECE</title>
-        <link rel="icon" href="/only-logo.png" />
-      </head>
-      <html lang="en">
-        <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        >
-          <Navbar />
-          {children}
-          <Footer />
-        </body>
-      </html>
-    </>
+    <html lang="en">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning
+      >
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
+    </html>
   );
 }
