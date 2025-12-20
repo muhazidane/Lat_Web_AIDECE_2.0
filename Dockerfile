@@ -17,7 +17,7 @@ RUN npm install
 COPY . .
 
 # Build Next.js (TypeScript, Pages, etc.)
-RUN npm run build
+RUN ./node_modules/.bin/next build
 
 # ============================
 # dYs? Stage 2: Production Image
@@ -41,4 +41,4 @@ COPY --from=builder /app/scripts ./scripts
 EXPOSE 3000
 
 # Jalankan app
-CMD ["npm", "start"]
+CMD ["node", "node_modules/next/dist/bin/next", "start"]
