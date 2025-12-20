@@ -1,7 +1,7 @@
 # ========================
 # dY"" Stage 1: Build Stage
 # ========================
-ARG NODE_VERSION=v25.2.1
+ARG NODE_VERSION=v25.0.0
 FROM node:${NODE_VERSION}-alpine AS builder
 
 # Set work directory
