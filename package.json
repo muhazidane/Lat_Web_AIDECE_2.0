@@ -6,7 +6,7 @@
     "dev": "node scripts/run-next-with-localstorage.cjs dev --turbopack",
     "build": "node scripts/run-next-with-localstorage.cjs build",
     "start": "node scripts/run-next-with-localstorage.cjs start",
-    "lint": "node scripts/run-next-with-localstorage.cjs lint"
+    "lint": "node ./node_modules/eslint/bin/eslint.js ."
   },
   "dependencies": {
     "@aws-sdk/client-ses": "^3.887.0",
@@ -14,7 +14,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.513.0",
-    "next": "^16.1.0",
+    "next": "^16.2.4",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "tailwind-merge": "^3.3.0"
@@ -26,7 +26,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.3.3",
+    "eslint-config-next": "^16.2.4",
     "tailwindcss": "^4",
     "tw-animate-css": "^1.3.4",
     "typescript": "^5"

@@ -1,17 +1,10 @@
 "use client"
 
 import { useInView } from "@/hooks/use-in-view"
-import { useEffect, useState } from "react"
 
 // Variation 3: Constellation Pattern Layout
 export default function CertificationsSimple3() {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
-  const [isClient, setIsClient] = useState(false)
-  
-  // Fix hydration by ensuring client-side rendering
-  useEffect(() => {
-    setIsClient(true)
-  }, [])
 
   const institutions = [
     {
@@ -98,29 +91,6 @@ export default function CertificationsSimple3() {
     { left: '63%', top: '68%' },
     { left: '75%', top: '83%' },
   ]
-
-  if (!isClient) {
-    return (
-      <section ref={ref} className="py-20 bg-black text-white overflow-hidden flex justify-center">
-        <div className="container px-4 md:px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-4">
-              Our{" "}
-              <span className="bg-gradient-to-r from-sky-500 to-violet-500 bg-clip-text text-transparent">
-                Certifications
-              </span>
-            </h2>
-          </div>
-          <div className="relative h-64 md:h-[450px] lg:h-[600px] max-w-7xl mx-auto mb-16">
-            {/* Static placeholder content */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-gray-400">Loading certifications...</div>
-            </div>
-          </div>
-        </div>
-      </section>
-    )
-  }
 
   return (
     <section ref={ref} className="py-20 bg-black text-white overflow-hidden flex justify-center">
