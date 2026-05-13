@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowUp, Mail } from "lucide-react";
+import { ArrowUp, Mail, Menu, X } from "lucide-react";
 import Image from "next/image";
 import type { MouseEvent } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const navItems = [
   { id: "about", label: "About Us" },
@@ -39,7 +39,9 @@ function WhatsAppIcon() {
 
 export default function SiteHeader() {
   const [activeSection, setActiveSection] = useState("");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const getCurrentSection = () => {
@@ -91,6 +93,28 @@ export default function SiteHeader() {
     };
   }, []);
 
+  useEffect(() => {
+    const handleOutsideClick = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
   const animateScrollTo = (targetY: number) => {
     const startY = window.scrollY;
     const distance = targetY - startY;
@@ -130,6 +154,7 @@ export default function SiteHeader() {
   ) => {
     event.preventDefault();
     setActiveSection(sectionId);
+    setIsMenuOpen(false);
     window.history.pushState(null, "", `#${sectionId}`);
     scrollToSection(sectionId);
   };
@@ -143,7 +168,7 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className="site-header">
+      <header className="site-header" ref={headerRef}>
         <a className="brand" href="#" aria-label="AI.DECE home">
           <Image
             src="/wallet/logo-transparent-white.png"
@@ -153,7 +178,11 @@ export default function SiteHeader() {
             priority
           />
         </a>
-        <nav className="main-nav" aria-label="Primary navigation">
+        <nav
+          className={`main-nav ${isMenuOpen ? "is-open" : ""}`}
+          id="primary-navigation"
+          aria-label="Primary navigation"
+        >
           {navItems.map((item) => (
             <a
               key={item.id}
@@ -167,13 +196,25 @@ export default function SiteHeader() {
             </a>
           ))}
         </nav>
-        <a
-          href="#contact"
-          className="pill-button small"
-          onClick={(event) => handleSectionLink(event, "contact")}
-        >
-          Request Demo
-        </a>
+        <div className="header-actions">
+          <a
+            href="#contact"
+            className="pill-button small"
+            onClick={(event) => handleSectionLink(event, "contact")}
+          >
+            Request Demo
+          </a>
+          <button
+            type="button"
+            className="nav-menu-button"
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-controls="primary-navigation"
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen((current) => !current)}
+          >
+            {isMenuOpen ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
       </header>
 
       <div className="floating-action-stack">
