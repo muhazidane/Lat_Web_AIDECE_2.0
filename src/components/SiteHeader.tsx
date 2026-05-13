@@ -6,7 +6,7 @@ import type { MouseEvent } from "react";
 import { useEffect, useState } from "react";
 
 const navItems = [
-  { id: "about", label: "About" },
+  { id: "about", label: "About Us" },
   { id: "products", label: "Products" },
   { id: "difference", label: "Why Choose Us" },
   { id: "certifications", label: "Certifications" },
@@ -14,7 +14,7 @@ const navItems = [
 ];
 
 const whatsappUrl = "https://wa.me/6282238366883";
-const emailUrl = "mailto:admin@aidece.com";
+const emailUrl = "mailto:admin@aidece.ai";
 
 function WhatsAppIcon() {
   return (
@@ -39,12 +39,14 @@ function WhatsAppIcon() {
 
 export default function SiteHeader() {
   const [activeSection, setActiveSection] = useState("");
-  const [showTopButton, setShowTopButton] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     const getCurrentSection = () => {
-      const scrollPosition = window.scrollY + 180;
-      let currentSection = navItems[0].id;
+      const activationPoint = Math.min(window.innerHeight * 0.42, 360);
+      let currentSection = "";
+
+      setShowScrollTop(window.scrollY > 0);
 
       for (const item of navItems) {
         const section = document.getElementById(item.id);
@@ -53,7 +55,11 @@ export default function SiteHeader() {
           continue;
         }
 
-        if (scrollPosition >= section.offsetTop) {
+        const rect = section.getBoundingClientRect();
+        const isCurrent =
+          rect.top <= activationPoint && rect.bottom > activationPoint;
+
+        if (isCurrent) {
           currentSection = item.id;
         }
       }
@@ -66,18 +72,47 @@ export default function SiteHeader() {
       }
 
       setActiveSection(currentSection);
-      setShowTopButton(window.scrollY > 24);
+    };
+
+    let animationFrame = 0;
+    const handleScroll = () => {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = window.requestAnimationFrame(getCurrentSection);
     };
 
     getCurrentSection();
-    window.addEventListener("scroll", getCurrentSection, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", getCurrentSection);
 
     return () => {
-      window.removeEventListener("scroll", getCurrentSection);
+      window.cancelAnimationFrame(animationFrame);
+      window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", getCurrentSection);
     };
   }, []);
+
+  const animateScrollTo = (targetY: number) => {
+    const startY = window.scrollY;
+    const distance = targetY - startY;
+    const duration = Math.min(1100, Math.max(520, Math.abs(distance) * 0.45));
+    const startTime = window.performance.now();
+
+    const easeOutCubic = (progress: number) => 1 - Math.pow(1 - progress, 3);
+
+    const step = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const nextY = startY + distance * easeOutCubic(progress);
+
+      window.scrollTo(0, nextY);
+
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    };
+
+    window.requestAnimationFrame(step);
+  };
 
   const scrollToSection = (sectionId: string) => {
     const section = document.getElementById(sectionId);
@@ -94,12 +129,16 @@ export default function SiteHeader() {
     sectionId: string
   ) => {
     event.preventDefault();
+    setActiveSection(sectionId);
     window.history.pushState(null, "", `#${sectionId}`);
     scrollToSection(sectionId);
   };
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const scrollToTop = (event?: MouseEvent<HTMLAnchorElement>) => {
+    event?.preventDefault();
+    window.history.pushState(null, "", "#top");
+    setActiveSection("");
+    animateScrollTo(0);
   };
 
   return (
@@ -119,7 +158,8 @@ export default function SiteHeader() {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className={activeSection === item.id ? "active" : ""}
+              className={`nav-link ${activeSection === item.id ? "active" : ""}`}
+              data-active={activeSection === item.id ? "true" : undefined}
               onClick={(event) => handleSectionLink(event, item.id)}
               aria-current={activeSection === item.id ? "page" : undefined}
             >
@@ -137,14 +177,14 @@ export default function SiteHeader() {
       </header>
 
       <div className="floating-action-stack">
-        <button
-          type="button"
-          className={`scroll-action ${showTopButton ? "visible" : ""}`}
+        <a
+          href="#top"
+          className={`scroll-action ${showScrollTop ? "visible" : ""}`}
           onClick={scrollToTop}
           aria-label="Back to top"
         >
           <ArrowUp size={25} />
-        </button>
+        </a>
         <a
           className="whatsapp-action"
           href={whatsappUrl}
