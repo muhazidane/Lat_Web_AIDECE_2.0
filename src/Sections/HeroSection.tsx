@@ -15,14 +15,12 @@ export default function HeroSection() {
     <section className="hero section-frame" id="hero">
       <p className="eyebrow">Transforming Business with AI</p>
       <h1>
-        Intelligent Business Solutions
-        <br />
-        Powered by AI
+        Transforming Business Problems Into AI-Powered Solutions
       </h1>
       <p className="hero-copy">
-        AI.DECE delivers cutting-edge AI solutions for financial tasks, data
-        analysis, document analysis, intelligent chatbots, and voice agents that
-        streamline your business operations and enhance customer experiences
+        We design tailored AI systems that help businesses automate workflows,
+        improve decision-making, optimize operations, and solve complex
+        challenges across any industry.
       </p>
       <div className="hero-actions">
         <a className="pill-button" href="#contact" onClick={scrollToContact}>

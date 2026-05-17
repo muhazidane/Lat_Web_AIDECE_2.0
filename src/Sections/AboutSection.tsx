@@ -2,11 +2,8 @@ export default function AboutSection() {
   return (
     <section className="split-intro section-frame" id="about">
       <div>
-        <p className="eyebrow">About AI.DECE</p>
         <h2>
-          Building Practical AI
-          <br />
-          For Business Operations
+          About <span>AI.DECE</span>
         </h2>
       </div>
       <div className="about-copy">

@@ -574,9 +574,17 @@
 .wallet-page h1 {
   position: relative;
   z-index: 2;
-  max-width: 1220px;
+  max-width: 1180px;
   margin: 0 auto 24px;
-  font-size: clamp(3.35rem, 5.4vw, 6.85rem);
+  font-size: clamp(3rem, 4.7vw, 5.7rem);
+}
+
+.split-intro h2 span {
+  display: inline-block;
+  color: transparent;
+  background: var(--logo-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
 }
 
 .hero-copy {
@@ -2134,7 +2142,8 @@
   }
 
   .wallet-page h1 {
-    font-size: clamp(2.8rem, 12.5vw, 4.45rem);
+    max-width: 11ch;
+    font-size: clamp(2.45rem, 10.2vw, 3.85rem);
   }
 
   .hero-copy {

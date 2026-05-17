@@ -13,10 +13,12 @@ export default function ContactSection() {
           Your Operations?
         </h2>
         <p>
-          Schedule a demo to explore AI solutions for financial tasks, data
-          analysis, document analysis, chatbots, and voice agents.
+          Schedule a consultation with our team to explore tailored AI solutions
+          designed around your business challenges, operational needs, and growth
+          objectives.
           <br />
-          Our team will help map the right path for your business.
+          We&apos;ll help you identify the right AI strategy and solution for
+          your organization.
         </p>
         <a
           className="pill-button"

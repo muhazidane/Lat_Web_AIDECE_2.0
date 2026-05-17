@@ -168,7 +168,7 @@ export const differenceCards: IconCard[] = [
   {
     icon: Zap,
     title: "Smart, Real-Time AI",
-    copy: "Dynamic and accurate real-time data analysis, document processing, and chatbot or voicebot automation, all built with customizable, self-learning AI.",
+    copy: "Smart AI solutions that operate in real time to automate processes, analyze information accurately, and adapt dynamically to your unique business needs and operational challenges.",
   },
 ];
 
@@ -188,7 +188,7 @@ export const contactCards: ContactCard[] = [
   },
   { icon: Phone, title: "Call Us", detail: "+62 822-3836-6883" },
   { icon: Mail, title: "Email Us", detail: "admin@aidece.ai" },
-  { icon: Clock, title: "Business Hours", detail: "Mon - Fri: 9:00 AM - 5:00 PM" },
+  { icon: Clock, title: "Business Hours", detail: "Mon - Fri: 09:30 AM - 06:30 PM" },
 ];
 
 export const solutionLinks = [

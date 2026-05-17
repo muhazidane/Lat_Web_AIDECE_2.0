@@ -48,8 +48,8 @@ export default function FooterSection() {
             height={177}
           />
           <p>
-            Transforming financial operations with cutting-edge AI solutions for
-            businesses of all sizes.
+            Transforming business challenges into intelligent AI-powered
+            solutions tailored for companies across industries.
           </p>
           <div className="social-buttons" aria-label="AI.DECE social media">
             {socialLinks.map(({ label, href, icon: Icon }) => (
@@ -95,8 +95,9 @@ export default function FooterSection() {
         <div className="footer-join">
           <h4>Join Us</h4>
           <p>
-            Ready to transform your business with AI? Get in touch with our team
-            to discover how we can help you achieve your goals.
+            Facing complex challenges? Let AI.DECE help you transform them into
+            intelligent AI-powered solutions tailored to your unique needs and
+            goals.
           </p>
           <a className="footer-contact-line" href="mailto:admin@aidece.ai">
             <Mail size={18} />
